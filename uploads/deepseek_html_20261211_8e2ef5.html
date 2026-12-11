@@ -1,0 +1,2122 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>АркХаб — Демонстрация</title>
+<meta name="description" content="АркХаб — защищённый корпоративный мессенджер со сквозным шифрованием, кворумной подписью и лентой.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ffffff;
+    --surface: #f8f9fc;
+    --text: #000000;
+    --muted: #666666;
+    --border: #000000;
+    --border-soft: rgba(0, 0, 0, 0.15);
+    --accent: #e2f0af;
+    --font-sans: 'Inter', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  button { font-family: inherit; border: none; cursor: pointer; background: transparent; color: inherit; }
+  a { text-decoration: none; color: inherit; }
+
+  .skip-link {
+    position: absolute;
+    top: -100px;
+    left: 16px;
+    background: var(--text);
+    color: var(--bg);
+    padding: 12px 20px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    z-index: 999;
+    transition: top 0.2s;
+  }
+  .skip-link:focus { top: 16px; }
+
+  header { 
+    width: 100%; 
+    background: #fff; 
+    border-bottom: 1px solid var(--border-soft);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    height: 60px; 
+    max-width: 1400px; 
+    margin: 0 auto; 
+    padding: 0 40px; 
+    gap: 16px;
+  }
+  .logo { font-family: var(--font-mono); font-size: 14px; font-weight: 700; letter-spacing: 0.1em; white-space: nowrap; }
+  .nav-links { display: flex; gap: 40px; font-family: var(--font-mono); font-size: 11px; color: var(--muted); text-transform: uppercase; }
+  .nav-links a:hover { color: var(--text); }
+  .nav-btn {
+    font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.05em;
+    padding: 8px 16px; border: 1px solid var(--text);
+    transition: all 0.2s; white-space: nowrap;
+  }
+  .nav-btn:hover { background: var(--text); color: var(--bg); }
+
+  .main-wrapper {
+    width: 100%;
+    padding: 80px 40px;
+    min-height: calc(100vh - 60px);
+    display: flex;
+    align-items: center;
+  }
+  .main-wrapper > .split-layout {
+    max-width: 1400px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .split-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 100px;
+    align-items: stretch;
+    width: 100%;
+  }
+
+  .left-col {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 550px;
+    padding-bottom: 20px;
+    min-width: 0;
+  }
+  .left-top-content { display: flex; flex-direction: column; min-width: 0; }
+
+  .hero-brand {
+    font-family: var(--font-sans);
+    font-size: clamp(64px, 8vw, 96px);
+    font-weight: 600;
+    letter-spacing: -0.05em;
+    line-height: 0.9;
+    margin-bottom: 24px;
+  }
+
+  .hero-subtitle {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 48px;
+  }
+
+  .status-dot {
+    width: 6px; height: 6px;
+    background: var(--text);
+    border-radius: 50%;
+    animation: pulse 1.5s infinite;
+    flex-shrink: 0;
+  }
+  @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.3; } 100% { opacity: 1; } }
+
+  .chat-window {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-height: 340px;
+    position: relative;
+    width: 100%;
+  }
+
+  .chat-scene {
+    position: absolute; top: 0; left: 0; width: 100%;
+    display: flex; flex-direction: column; gap: 12px;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.5s ease;
+  }
+  .chat-scene.active { opacity: 1; pointer-events: auto; }
+
+  .bubble-row { display: flex; width: 100%; }
+  .bubble-row.right { justify-content: flex-end; }
+  .bubble-row.left { justify-content: flex-start; }
+
+  .bubble {
+    font-family: var(--font-mono);
+    font-size: 13px; font-weight: 500; line-height: 1.5;
+    padding: 14px 20px; border: 1px solid var(--text);
+    max-width: 85%;
+    transform: translateY(10px); opacity: 0;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease;
+    word-wrap: break-word;
+  }
+  .chat-scene.active .bubble { transform: translateY(0); opacity: 1; }
+  .chat-scene.active .bubble-row:nth-child(1) .bubble { transition-delay: 0.1s; }
+  .chat-scene.active .bubble-row:nth-child(2) .bubble { transition-delay: 0.9s; }
+  .chat-scene.active .bubble-row:nth-child(3) .bubble { transition-delay: 1.7s; }
+  .chat-scene.active .bubble-row:nth-child(4) .bubble { transition-delay: 2.5s; }
+  .chat-scene.active .bubble-row:nth-child(5) .bubble { transition-delay: 3.3s; }
+  .bubble.solid { background: var(--text); color: var(--bg); }
+  .bubble.outline { background: transparent; color: var(--text); }
+  .bubble.accent { background: var(--accent); color: var(--text); }
+  .inline-tag { font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+
+  .button-group {
+    display: flex; gap: 16px; width: 100%; margin-top: 48px;
+  }
+  .btn-main, .btn-secondary {
+    flex: 1;
+    font-family: var(--font-mono);
+    font-size: 13px; font-weight: 700;
+    padding: 18px 0; border: 2px solid var(--text);
+    text-transform: uppercase;
+    transition: all 0.3s;
+    text-align: center;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .btn-main { background: var(--text); color: var(--bg); }
+  .btn-main:hover { background: transparent; color: var(--text); }
+  .btn-secondary { background: #ffffff; color: var(--text); }
+  .btn-secondary:hover { background: var(--text); color: var(--bg); }
+
+  .right-col {
+    display: flex; flex-direction: column;
+    width: 100%; justify-content: flex-end;
+    min-width: 0;
+  }
+  .right-top-content { margin-bottom: 24px; width: 100%; }
+
+  .sandbox-label {
+    font-family: var(--font-sans);
+    font-size: 28px; font-weight: 500;
+    color: var(--text); text-transform: uppercase;
+    letter-spacing: -0.02em; margin-bottom: 8px;
+  }
+  .sandbox-instruction {
+    font-family: var(--font-sans);
+    font-size: 15px; color: var(--muted);
+    line-height: 1.5; width: 100%; max-width: none;
+  }
+
+  .sandbox-wrapper {
+    width: 100%;
+    border: 2px solid var(--text);
+    background: #ffffff;
+    display: flex; height: 560px;
+  }
+
+  .sandbox-sidebar {
+    width: 180px;
+    border-right: 1px solid var(--text);
+    display: flex; flex-direction: column;
+    padding: 16px 12px; gap: 8px;
+    background: #ffffff;
+    flex-shrink: 0;
+  }
+  .tab-btn {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 16px; font-family: var(--font-mono);
+    font-size: 11px; color: var(--muted);
+    border: 1px solid transparent; transition: all 0.2s;
+    text-align: left; width: 100%; cursor: pointer;
+    background: transparent;
+  }
+  .tab-btn:hover { color: var(--text); border-color: var(--border-soft); }
+  .tab-btn.active { color: var(--text); background: var(--accent); border-color: var(--text); font-weight: 700; }
+  .tab-btn svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+  .sandbox-main {
+    flex: 1; display: flex; flex-direction: column;
+    background: #ffffff; position: relative; overflow: hidden;
+    min-width: 0;
+  }
+  .sandbox-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 24px; border-bottom: 1px solid var(--text);
+    background: #f8f9fc;
+  }
+  .sandbox-title {
+    font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+    display: flex; align-items: center; gap: 8px; text-transform: uppercase;
+  }
+  .sandbox-content {
+    flex: 1; display: flex; flex-direction: column;
+    overflow: hidden; padding: 0;
+  }
+  .tab-pane {
+    display: none; flex-direction: column; height: 100%;
+    animation: fadeIn 0.3s ease; padding: 24px;
+  }
+  .tab-pane.active { display: flex; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  .chat-scroll-area {
+    flex: 1; overflow-y: auto;
+    display: flex; flex-direction: column;
+    padding-bottom: 16px;
+  }
+
+  .msg {
+    max-width: 85%; padding: 14px 20px;
+    font-family: var(--font-mono); font-size: 13px;
+    line-height: 1.5; margin-bottom: 16px;
+    border: 1px solid var(--text);
+    word-wrap: break-word;
+  }
+  .msg.bot { background: #f8f9fc; align-self: flex-start; margin-top: 16px; }
+  .msg.user { background: var(--text); color: var(--bg); align-self: flex-end; }
+
+  .input-area {
+    margin-top: auto; padding-top: 16px;
+    border-top: 1px solid var(--border-soft);
+    background: #ffffff;
+  }
+  .input-box {
+    display: flex; gap: 12px;
+    background: #ffffff; border: 1px solid var(--text);
+    padding: 6px 6px 6px 16px; transition: all 0.2s;
+  }
+  .input-box:focus-within { box-shadow: 0 0 0 2px var(--accent); }
+  .input-box input {
+    flex: 1; border: none; background: transparent; outline: none;
+    font-size: 13px; font-family: var(--font-mono); color: var(--text);
+    min-width: 0;
+  }
+  .input-box button {
+    background: var(--text); color: var(--bg);
+    padding: 10px 20px; font-size: 11px; font-weight: 700;
+    font-family: var(--font-mono); text-transform: uppercase;
+    cursor: pointer; white-space: nowrap;
+  }
+
+  .starter-prompts { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; margin-bottom: 16px; }
+  .prompt-chip {
+    font-family: var(--font-mono); font-size: 10px;
+    color: var(--muted); border: 1px solid var(--border-soft);
+    padding: 8px 14px; cursor: pointer; background: #fff;
+    transition: all 0.2s;
+  }
+  .prompt-chip:hover { border-color: var(--text); color: var(--text); }
+
+  .encrypt-card {
+    background: #f8f9fc; border: 1px solid var(--text);
+    padding: 16px; width: 260px; margin-top: 12px;
+    font-family: var(--font-mono);
+  }
+  .secure-msg {
+    background: var(--accent); border: 1px solid var(--text);
+    padding: 16px; align-self: flex-start; margin-bottom: 16px;
+    display: flex; flex-direction: column; gap: 8px; max-width: 85%;
+  }
+  .secure-header { display: flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 12px; font-weight: 700; }
+  .secure-hash { font-family: var(--font-mono); font-size: 10px; color: var(--muted); word-break: break-all; }
+
+  .feed-item { border-bottom: 1px solid var(--border-soft); padding: 24px 0; }
+  .feed-item:first-child { margin-top: 8px; }
+  .feed-item:last-child { border-bottom: none; }
+  .feed-header { display: flex; justify-content: space-between; margin-bottom: 12px; align-items: center;}
+  .feed-tag { font-family: var(--font-mono); font-size: 10px; border: 1px solid var(--text); padding: 4px 8px; font-weight: 700; text-transform: uppercase; }
+  .feed-date { font-size: 11px; color: var(--muted); font-family: var(--font-mono); }
+  .feed-title { font-size: 16px; font-weight: 500; margin-bottom: 8px; }
+  .feed-text { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+  .chat-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 24px; margin-top: 8px; }
+  .chat-item { display: flex; align-items: center; gap: 16px; padding: 16px; border: 1px solid var(--border-soft); cursor: pointer; background: #fff; }
+  .chat-item:hover { border-color: var(--text); }
+  .chat-ava { width: 36px; height: 36px; border: 1px solid var(--text); display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: 12px; font-weight: 700; flex-shrink: 0; }
+  .chat-name { font-size: 14px; font-weight: 500; }
+  .chat-preview { font-size: 12px; color: var(--muted); }
+
+  .export-bridge { border: 1px solid var(--text); padding: 24px; text-align: center; background: #f8f9fc; }
+  .export-bridge p { font-size: 12px; margin-bottom: 16px; font-family: var(--font-mono); color: var(--text); font-weight: 500;}
+  .export-options { display: flex; justify-content: center; gap: 16px; }
+  .export-btn { border: 1px solid var(--text); padding: 8px 16px; font-size: 12px; font-family: var(--font-mono); background: #fff; cursor: pointer; font-weight: 700;}
+  .export-btn:hover { background: var(--accent); }
+
+  .threat-alert { background: #ffffff; border: 2px solid #cc0000; padding: 24px; margin-top: 8px; }
+  .threat-header { display: flex; align-items: center; gap: 8px; color: #cc0000; font-family: var(--font-mono); font-size: 13px; margin-bottom: 12px; font-weight: 700; text-transform: uppercase;}
+  .threat-text { font-size: 13px; color: var(--muted); margin-bottom: 16px; line-height: 1.6;}
+  .threat-action { border: 1px solid #cc0000; color: #cc0000; padding: 10px 20px; font-family: var(--font-mono); font-size: 11px; font-weight: 700; background: transparent; cursor: pointer; text-transform: uppercase;}
+  .threat-action:hover { background: #cc0000; color: #fff; }
+
+  .page-section {
+    border-top: 1px solid var(--border-soft);
+    padding: 100px 40px;
+    width: 100%;
+    scroll-margin-top: 80px;
+  }
+
+  .section-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    margin-bottom: 12px;
+    text-align: left;
+  }
+
+  .section-title {
+    font-family: var(--font-sans);
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    margin-bottom: 20px;
+    text-align: left;
+    max-width: none;
+  }
+
+  .section-desc {
+    font-size: 16px;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 48px;
+    text-align: left;
+    max-width: none;
+  }
+
+  /* Feature Header Grid */
+  .feature-header-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    margin-bottom: 64px;
+  }
+
+  .feature-header-text {
+    max-width: 600px;
+  }
+
+  .feature-header-image-wrap {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background: var(--accent);
+    border: 2px solid var(--text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    overflow: hidden;
+  }
+
+  .feature-hero-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border: 1px solid var(--text);
+    display: block;
+  }
+
+  @media (max-width: 1100px) {
+    .feature-header-grid {
+      grid-template-columns: 1fr;
+      gap: 32px;
+      margin-bottom: 48px;
+    }
+    .feature-header-image-wrap {
+      padding: 16px;
+    }
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border: 2px solid var(--text);
+  }
+  .feature-card {
+    padding: 40px 32px 40px;
+    border-right: 1px solid var(--border-soft);
+    border-bottom: 1px solid var(--border-soft);
+    background: #fff;
+    position: relative;
+    transition: background 0.3s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+    overflow: hidden;
+    display: flex; flex-direction: column;
+  }
+  .feature-card:nth-child(3n) { border-right: none; }
+  .feature-card:nth-last-child(-n+3) { border-bottom: none; }
+  .feature-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0;
+    width: 100%; height: 4px;
+    background: var(--accent);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    z-index: 1;
+  }
+  .feature-card:hover {
+    background: var(--accent);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(0,0,0,0.08);
+    z-index: 2;
+  }
+  .feature-card:hover::before { transform: scaleX(1); }
+  .feature-card:hover .feature-icon {
+    background: var(--text); color: var(--bg);
+    transform: rotate(-6deg) scale(1.05);
+  }
+  .feature-icon {
+    width: 40px; height: 40px;
+    border: 1px solid var(--text);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 24px; background: var(--accent);
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    flex-shrink: 0;
+  }
+  .feature-card:hover .feature-icon { background: var(--text); color: var(--bg); }
+  .feature-icon svg { width: 20px; height: 20px; }
+  .feature-title { font-size: 18px; font-weight: 600; margin-bottom: 12px; letter-spacing: -0.01em; }
+  .feature-text { font-size: 14px; color: var(--muted); line-height: 1.7; flex: 1; margin-bottom: 20px; }
+  .feature-card:hover .feature-text { color: var(--text); }
+
+  .feature-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: var(--text);
+    cursor: pointer;
+    transition: gap 0.2s ease, opacity 0.2s ease;
+    align-self: flex-start;
+    position: relative;
+    z-index: 10;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .feature-btn svg { width: 12px; height: 12px; pointer-events: none; transition: transform 0.2s ease; }
+  .feature-btn:hover { gap: 10px; opacity: 0.75; }
+  .feature-btn:hover svg { transform: translateX(2px); }
+
+  .steps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border: 2px solid var(--text); }
+  .step-card { 
+    padding: 40px 28px; 
+    border-right: 1px solid var(--border-soft); 
+    position: relative;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    transition: background 0.3s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+    overflow: hidden;
+  }
+  .step-card:last-child { border-right: none; }
+  .step-card:hover {
+    background: var(--accent);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(0,0,0,0.08);
+    z-index: 2;
+  }
+  .step-num { font-family: var(--font-mono); font-size: 48px; font-weight: 700; line-height: 1; color: var(--accent); -webkit-text-stroke: 1px var(--text); margin-bottom: 24px; transition: color 0.3s ease; }
+  .step-card:hover .step-num { color: var(--text); }
+  .step-title { font-size: 16px; font-weight: 600; margin-bottom: 10px; }
+  .step-text { font-size: 13px; color: var(--muted); line-height: 1.7; flex: 1; margin-bottom: 24px; transition: color 0.3s ease; }
+  .step-card:hover .step-text { color: var(--text); }
+  
+  .step-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    padding: 8px 16px;
+    border: 1px solid var(--text);
+    background: transparent;
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    align-self: flex-start;
+    position: relative;
+    z-index: 10;
+  }
+  .step-btn:hover {
+    background: var(--text);
+    color: var(--bg);
+  }
+
+  .modal-overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0,0,0,0.55);
+    z-index: 999999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .modal-window {
+    background: #fff;
+    border: 2px solid var(--text);
+    max-width: 720px;
+    width: 100%;
+    max-height: calc(100vh - 48px);
+    overflow-y: auto;
+    position: relative;
+    box-shadow: 0 24px 64px rgba(0,0,0,0.3);
+  }
+
+  .modal-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 20px 28px; border-bottom: 1px solid var(--text);
+    background: var(--surface);
+    position: sticky; top: 0; z-index: 10;
+  }
+  .modal-header-title {
+    font-family: var(--font-mono); font-size: 12px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.05em;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .modal-close {
+    width: 36px; height: 36px;
+    border: 1px solid var(--text);
+    display: flex; align-items: center; justify-content: center;
+    background: #fff; cursor: pointer;
+    transition: all 0.2s; flex-shrink: 0;
+    touch-action: manipulation;
+  }
+  .modal-close:hover { background: var(--text); color: var(--bg); }
+  .modal-close svg { width: 16px; height: 16px; pointer-events: none; }
+  .modal-body { padding: 32px 28px; }
+  .modal-slogan { font-family: var(--font-sans); font-size: 24px; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 12px; }
+  .modal-desc { font-size: 14px; color: var(--muted); line-height: 1.7; margin-bottom: 28px; }
+  .modal-visual {
+    border: 2px solid var(--text);
+    background: var(--surface);
+    padding: 32px 24px; margin-bottom: 24px;
+    position: relative; overflow: hidden;
+    min-height: 220px;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .modal-rich-text { font-size: 14px; line-height: 1.7; color: var(--text); }
+  .modal-rich-text p { margin-bottom: 16px; }
+  .modal-rich-text p:last-child { margin-bottom: 0; }
+  .modal-rich-text table { width: 100%; border-collapse: collapse; margin-bottom: 16px; font-size: 13px; }
+  .modal-rich-text th, .modal-rich-text td { padding: 10px 8px; border-bottom: 1px solid var(--border-soft); text-align: left; }
+  .modal-rich-text th { border-bottom: 2px solid var(--text); font-weight: 600; }
+  .modal-rich-text ol { margin-left: 20px; margin-bottom: 16px; }
+  .modal-rich-text li { margin-bottom: 6px; }
+  .modal-rich-text strong { font-weight: 600; color: var(--text); }
+
+  .anim-flow { display: flex; align-items: center; justify-content: center; gap: 16px; width: 100%; flex-wrap: wrap; }
+  .anim-node { border: 1px solid var(--text); background: #fff; padding: 16px 20px; font-family: var(--font-mono); font-size: 11px; font-weight: 700; text-align: center; min-width: 100px; position: relative; }
+  .anim-node.active { background: var(--accent); animation: nodePulse 1.5s infinite; }
+  @keyframes nodePulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(0,0,0,0.1); } 50% { box-shadow: 0 0 0 6px rgba(0,0,0,0.05); } }
+  .anim-arrow { font-family: var(--font-mono); font-size: 18px; color: var(--muted); }
+  .anim-packet { font-family: var(--font-mono); font-size: 9px; color: var(--muted); background: var(--surface); border: 1px dashed var(--border-soft); padding: 4px 8px; animation: packetMove 2s infinite; }
+  @keyframes packetMove { 0% { opacity: 0.3; transform: translateX(-4px); } 50% { opacity: 1; transform: translateX(4px); } 100% { opacity: 0.3; transform: translateX(-4px); } }
+
+  .anim-quorum { display: flex; flex-direction: column; align-items: center; gap: 16px; width: 100%; }
+  .anim-doc { border: 2px solid var(--text); background: #fff; padding: 20px 32px; font-family: var(--font-mono); font-size: 12px; font-weight: 700; text-align: center; }
+  .anim-avatars { display: flex; gap: 10px; }
+  .anim-avatar { width: 36px; height: 36px; border: 1px solid var(--text); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: 10px; font-weight: 700; background: #fff; transition: all 0.3s; }
+  .anim-avatar.signed { background: var(--accent); animation: signedPulse 0.6s ease; }
+  @keyframes signedPulse { 0% { transform: scale(1); } 50% { transform: scale(1.2); } 100% { transform: scale(1); } }
+  .anim-progress { font-family: var(--font-mono); font-size: 11px; font-weight: 700; }
+
+  .anim-ai-container { display: flex; flex-direction: column; align-items: center; gap: 16px; width: 100%; max-width: 320px; }
+  .anim-ai-node { border: 2px solid var(--text); background: #fff; width: 100%; display: flex; flex-direction: column; }
+  .anim-ai-node-header { background: var(--surface); border-bottom: 1px solid var(--text); padding: 8px 12px; font-family: var(--font-mono); font-size: 10px; font-weight: 700; text-transform: uppercase; display: flex; justify-content: space-between; align-items: center; }
+  .anim-ai-node-body { padding: 16px 12px; font-family: var(--font-mono); font-size: 11px; color: var(--muted); text-align: center; }
+  .anim-ai-status-dot { width: 6px; height: 6px; background: #2a7a2a; border-radius: 50%; animation: pulse 1.5s infinite; }
+
+  .anim-dlp { display: flex; flex-direction: column; align-items: center; gap: 16px; width: 100%; }
+  .anim-shield { width: 48px; height: 48px; border: 2px solid var(--text); background: var(--accent); display: flex; align-items: center; justify-content: center; animation: shieldPulse 2s infinite; }
+  @keyframes shieldPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+  .anim-shield svg { width: 24px; height: 24px; }
+  .anim-log { font-family: var(--font-mono); font-size: 10px; background: #fff; border: 1px solid var(--border-soft); padding: 10px 16px; width: 100%; max-width: 320px; }
+  .anim-log-line { padding: 4px 0; border-bottom: 1px dashed var(--border-soft); }
+  .anim-log-line:last-child { border-bottom: none; }
+  .anim-log-line span { color: #cc0000; font-weight: 700; }
+
+  .anim-feed { display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 320px; }
+  .anim-feed-item { border: 1px solid var(--border-soft); background: #fff; padding: 12px 16px; font-family: var(--font-mono); font-size: 11px; }
+  .anim-feed-item strong { display: block; margin-bottom: 4px; }
+  .anim-feed-item em { font-style: normal; font-size: 10px; color: var(--muted); }
+
+  .gui-mockup { width: 100%; max-width: 500px; border: 1px solid var(--text); background: #fff; display: flex; flex-direction: column; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+  .gui-header { background: var(--surface); padding: 10px 16px; border-bottom: 1px solid var(--text); font-family: var(--font-mono); font-size: 10px; font-weight: 700; text-transform: uppercase; display: flex; justify-content: space-between; }
+  .gui-body { padding: 20px 16px; display: flex; flex-direction: column; gap: 12px; }
+  .gui-input { border: 1px solid var(--border-soft); padding: 10px; font-family: var(--font-mono); font-size: 12px; color: var(--muted); background: #fff; }
+  .gui-btn { background: var(--text); color: var(--bg); padding: 10px; text-align: center; font-family: var(--font-mono); font-size: 11px; font-weight: 700; }
+  .gui-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px dashed var(--border-soft); font-family: var(--font-mono); font-size: 12px; }
+  .gui-row:last-child { border-bottom: none; }
+  .gui-check { color: #2a7a2a; font-weight: 700; }
+
+  .security-block { border: 2px solid var(--text); padding: 60px 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; background: var(--surface); }
+  .security-list { list-style: none; display: flex; flex-direction: column; gap: 24px; }
+  .security-list li { display: flex; gap: 16px; align-items: flex-start; }
+  .security-list li svg { width: 20px; height: 20px; flex-shrink: 0; margin-top: 2px; }
+  .security-list li strong { display: block; font-size: 15px; margin-bottom: 4px; }
+  .security-list li span { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+  .usecases-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+  .usecase-card { 
+    border: 1px solid var(--border-soft); 
+    padding: 32px 24px; 
+    background: #fff; 
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1); 
+    display: flex;
+    flex-direction: column;
+  }
+  .usecase-card:hover { 
+    border-color: var(--text); 
+    background: var(--accent);
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 12px 24px rgba(0,0,0,0.06);
+  }
+  .usecase-tag { font-family: var(--font-mono); font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; background: var(--accent); border: 1px solid var(--text); padding: 4px 10px; display: inline-block; margin-bottom: 16px; transition: background 0.3s; }
+  .usecase-card:hover .usecase-tag { background: #fff; }
+  .usecase-title { font-size: 16px; font-weight: 600; margin-bottom: 8px; }
+  .usecase-text { font-size: 13px; color: var(--muted); line-height: 1.6; transition: color 0.3s; }
+  .usecase-card:hover .usecase-text { color: var(--text); }
+
+  .usecase-image-wrap {
+    margin-top: 32px;
+    width: 100%;
+    aspect-ratio: 2.5 / 1;
+    background: var(--accent);
+    border: 2px solid var(--text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    overflow: hidden;
+  }
+  .usecase-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border: 1px solid var(--text);
+    display: block;
+  }
+
+  .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border: 2px solid var(--text); }
+  .pricing-card { padding: 48px 36px; border-right: 1px solid var(--border-soft); display: flex; flex-direction: column; background: #fff; }
+  .pricing-card:last-child { border-right: none; }
+  .pricing-card.featured { background: var(--accent); }
+  .pricing-name { font-family: var(--font-mono); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 16px; }
+  .pricing-price { font-size: 40px; font-weight: 600; letter-spacing: -0.03em; line-height: 1; margin-bottom: 8px; }
+  .pricing-price small { font-size: 14px; font-weight: 400; color: var(--muted); }
+  .pricing-desc { font-size: 13px; color: var(--muted); margin-bottom: 32px; line-height: 1.6; }
+  .pricing-features { list-style: none; display: flex; flex-direction: column; gap: 12px; margin-bottom: 32px; flex: 1; }
+  .pricing-features li { font-size: 13px; display: flex; gap: 10px; align-items: flex-start; line-height: 1.5; }
+  .pricing-features li::before { content: "✓"; font-family: var(--font-mono); font-weight: 700; flex-shrink: 0; }
+  .pricing-btn { font-family: var(--font-mono); font-size: 12px; font-weight: 700; text-transform: uppercase; padding: 14px 0; border: 2px solid var(--text); background: transparent; color: var(--text); width: 100%; transition: all 0.2s; }
+  .pricing-btn:hover, .pricing-card.featured .pricing-btn { background: var(--text); color: var(--bg); }
+  .pricing-card.featured .pricing-btn:hover { background: transparent; color: var(--text); }
+
+  .faq-list { border: 2px solid var(--text); }
+  .faq-item { border-bottom: 1px solid var(--border-soft); }
+  .faq-item:last-child { border-bottom: none; }
+  .faq-question { width: 100%; text-align: left; padding: 24px 28px; font-size: 15px; font-weight: 600; display: flex; justify-content: space-between; align-items: center; gap: 16px; background: #fff; transition: background 0.2s; }
+  .faq-question:hover { background: var(--surface); }
+  .faq-question svg { width: 16px; height: 16px; flex-shrink: 0; transition: transform 0.3s; }
+  .faq-item.open .faq-question svg { transform: rotate(45deg); }
+  .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; padding: 0 28px; font-size: 14px; color: var(--muted); line-height: 1.7; }
+  .faq-item.open .faq-answer { max-height: 300px; padding: 0 28px 24px; }
+
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; width: 100%; box-sizing: border-box; }
+  .contact-form { display: flex; flex-direction: column; gap: 16px; width: 100%; box-sizing: border-box; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  .form-group label { font-family: var(--font-mono); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
+  .form-group input, .form-group textarea, .form-group select { font-family: var(--font-mono); font-size: 13px; padding: 12px 16px; border: 1px solid var(--text); background: #fff; outline: none; transition: box-shadow 0.2s; width: 100%; box-sizing: border-box; }
+  .form-group input:focus, .form-group textarea:focus, .form-group select:focus { box-shadow: 0 0 0 2px var(--accent); }
+  .form-group textarea { min-height: 120px; resize: vertical; }
+  .form-submit { font-family: var(--font-mono); font-size: 12px; font-weight: 700; text-transform: uppercase; padding: 16px 0; border: 2px solid var(--text); background: var(--text); color: var(--bg); transition: all 0.2s; margin-top: 8px; width: 100%; box-sizing: border-box; }
+  .form-submit:hover { background: transparent; color: var(--text); }
+
+  .contact-info { border: 2px solid var(--text); padding: 40px; background: var(--surface); width: 100%; box-sizing: border-box; }
+  .contact-info h3 { font-size: 20px; font-weight: 600; margin-bottom: 16px; }
+  .contact-detail { font-family: var(--font-mono); font-size: 13px; margin-bottom: 12px; display: flex; gap: 8px; }
+  .contact-detail strong { font-weight: 700; }
+
+  footer {
+    border-top: 1px solid var(--border-soft);
+    padding: 60px 40px 32px;
+    width: 100%;
+  }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 48px; }
+  .footer-brand { font-family: var(--font-mono); font-size: 16px; font-weight: 700; letter-spacing: 0.1em; margin-bottom: 12px; }
+  .footer-col h4 { font-family: var(--font-mono); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 16px; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-col a { font-size: 13px; color: var(--muted); transition: color 0.2s; }
+  .footer-col a:hover { color: var(--text); }
+  
+  .footer-bottom { 
+    border-top: 1px solid var(--border-soft); 
+    padding-top: 24px; 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    gap: 16px; 
+    flex-wrap: wrap; 
+  }
+  .footer-bottom p { font-size: 12px; color: var(--muted); font-family: var(--font-mono); }
+  .footer-legal { display: flex; gap: 24px; flex-wrap: wrap; }
+  .footer-legal a { font-size: 12px; color: var(--muted); font-family: var(--font-mono); transition: color 0.2s; }
+  .footer-legal a:hover { color: var(--text); }
+
+  .cookie-banner { position: fixed; bottom: 0; left: 0; right: 0; background: var(--text); color: var(--bg); padding: 16px 40px; display: flex; justify-content: space-between; align-items: center; gap: 24px; z-index: 200; font-family: var(--font-mono); font-size: 12px; transform: translateY(100%); transition: transform 0.4s ease; }
+  .cookie-banner.visible { transform: translateY(0); }
+  .cookie-banner a { color: var(--accent); text-decoration: underline; }
+  .cookie-actions { display: flex; gap: 12px; flex-shrink: 0; }
+  .cookie-btn { font-family: var(--font-mono); font-size: 11px; font-weight: 700; text-transform: uppercase; padding: 8px 20px; border: 1px solid var(--bg); color: var(--bg); background: transparent; cursor: pointer; transition: all 0.2s; }
+  .cookie-btn.accept { background: var(--accent); color: var(--text); border-color: var(--accent); }
+  .cookie-btn:hover { opacity: 0.8; }
+
+  .back-to-top { position: fixed; bottom: 24px; right: 24px; width: 44px; height: 44px; border: 2px solid var(--text); background: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 150; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+  .back-to-top.visible { opacity: 1; pointer-events: auto; }
+  .back-to-top:hover { background: var(--accent); }
+  .back-to-top svg { width: 18px; height: 18px; }
+
+  @media (max-width: 1100px) {
+    .split-layout { grid-template-columns: 1fr; gap: 60px; }
+    .main-wrapper { padding: 40px 24px; align-items: flex-start; }
+    .left-col, .right-col { max-width: 100%; padding-bottom: 0; }
+    .hero-brand { font-size: 64px; }
+    .button-group { margin-top: 32px; margin-bottom: 20px; }
+    .right-top-content { text-align: center; }
+    .sandbox-instruction { margin: 0 auto; }
+    .features-grid { grid-template-columns: repeat(2, 1fr); }
+    .feature-card:nth-child(3n) { border-right: 1px solid var(--border-soft); }
+    .feature-card:nth-child(2n) { border-right: none; }
+    .feature-card:nth-last-child(-n+3) { border-bottom: 1px solid var(--border-soft); }
+    .feature-card:nth-last-child(-n+2) { border-bottom: none; }
+    .steps-grid { grid-template-columns: repeat(2, 1fr); }
+    .step-card:nth-child(2) { border-right: none; }
+    .step-card:nth-child(3) { border-bottom: 1px solid var(--border-soft); }
+    .security-block { grid-template-columns: 1fr; gap: 40px; }
+    .usecases-grid { grid-template-columns: repeat(2, 1fr); }
+    .pricing-grid { grid-template-columns: 1fr; }
+    .pricing-card { border-right: none; border-bottom: 1px solid var(--border-soft); }
+    .pricing-card:last-child { border-bottom: none; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .page-section { padding: 60px 24px; }
+  }
+
+  @media (max-width: 768px) {
+    .nav { padding: 0 16px; gap: 12px; }
+    .nav-links { gap: 16px; font-size: 10px; }
+    .nav-btn { padding: 6px 10px; font-size: 10px; }
+    .logo { font-size: 12px; }
+
+    .main-wrapper { padding-left: 20px; padding-right: 20px; padding-top: 32px; padding-bottom: 40px; }
+    .split-layout { gap: 48px; }
+    .left-col { padding-left: 0; padding-right: 0; }
+    .left-top-content { padding-left: 0; padding-right: 0; }
+    .chat-window { padding-left: 0; padding-right: 0; }
+    .hero-brand { font-size: 48px; }
+    .hero-subtitle { margin-bottom: 24px; justify-content: flex-start; font-size: 12px; }
+    .button-group { flex-direction: column; width: 100%; gap: 8px; margin-top: 24px; }
+
+    .right-col { padding-left: 0; padding-right: 0; }
+    .right-top-content { text-align: left; padding-left: 0; }
+    .sandbox-label { font-size: 22px; }
+    .sandbox-instruction { margin: 0; text-align: left; }
+    .sandbox-wrapper { flex-direction: column; height: 650px; width: 100%; }
+    .sandbox-sidebar { width: 100%; flex-direction: row; border-right: none; border-bottom: 1px solid var(--text); overflow-x: auto; padding: 12px; -webkit-overflow-scrolling: touch; }
+    .tab-btn { width: auto; white-space: nowrap; padding: 8px 16px; flex-shrink: 0; }
+    .tab-btn svg { display: none; }
+
+    .page-section { padding: 60px 20px; }
+
+    .features-grid { grid-template-columns: 1fr; }
+    .feature-card { border-right: none !important; border-bottom: 1px solid var(--border-soft) !important; padding: 32px 24px; }
+    .feature-card:last-child { border-bottom: none !important; }
+
+    .steps-grid { grid-template-columns: 1fr; }
+    .step-card { border-right: none; border-bottom: 1px solid var(--border-soft); }
+    .step-card:last-child { border-bottom: none; }
+    .usecases-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+
+    footer { padding-left: 20px; padding-right: 20px; }
+
+    .cookie-banner { flex-direction: column; align-items: flex-start; padding: 20px; }
+    
+    .footer-bottom { flex-direction: column; align-items: flex-start; gap: 16px; }
+    .footer-legal { flex-direction: column; gap: 12px; }
+
+    .modal-overlay { padding: 12px; align-items: flex-start; padding-top: 24px; }
+    .modal-window { max-height: calc(100vh - 48px); }
+    .modal-body { padding: 24px 20px; }
+    .modal-header { padding: 16px 20px; }
+    .modal-visual { padding: 20px 16px; min-height: 180px; }
+    .anim-flow { flex-direction: column; }
+    .anim-ai { flex-direction: column; gap: 16px; }
+    .anim-bridge { flex-direction: column; }
+    .anim-bridge-link { margin: 8px 0; }
+
+    .feature-btn, .step-btn, .modal-close, .prompt-chip, .tab-btn, .btn-main, .btn-secondary, .faq-question, .pricing-btn {
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .nav-links { display: none; }
+    .nav { justify-content: space-between; }
+    .hero-brand { font-size: 42px; }
+    .main-wrapper { padding-left: 16px; padding-right: 16px; padding-top: 24px; padding-bottom: 32px; }
+    .page-section { padding-left: 16px; padding-right: 16px; padding-top: 48px; padding-bottom: 48px; }
+    footer { padding-left: 16px; padding-right: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">Перейти к содержимому</a>
+
+<header>
+  <div class="nav">
+    <a href="#" class="logo">АРКХАБ</a>
+    <div class="nav-links">
+      <a href="#features">Продукт</a>
+      <a href="#team">Команда</a>
+      <a href="#pricing">Стоимость</a>
+    </div>
+    <button class="nav-btn">Начать работу</button>
+  </div>
+</header>
+
+<div class="main-wrapper" id="main-content">
+  <div class="split-layout">
+    <div class="left-col">
+      <div class="left-top-content">
+        <div class="hero-brand">АркХаб</div>
+        <div class="hero-subtitle">
+          <div class="status-dot"></div>
+          Чат. Лента. Несоциальная сеть
+        </div>
+        <div class="chat-window">
+          <div class="chat-scene active" id="scene-1">
+            <div class="bubble-row right"><div class="bubble solid">@ivanov, а ну делись [API-ключом]!</div></div>
+            <div class="bubble-row left"><div class="bubble outline">Не буду. Украдут!</div></div>
+            <div class="bubble-row right"><div class="bubble accent">Глупости не неси. Мы же в <span class="inline-tag">#аркхаб</span></div></div>
+            <div class="bubble-row left"><div class="bubble outline">Чуть не забыл, здесь сквозное шифрование!</div></div>
+            <div class="bubble-row right"><div class="bubble solid">Ага</div></div>
+          </div>
+          <div class="chat-scene" id="scene-2">
+            <div class="bubble-row right"><div class="bubble solid">Коллеги, подключаю @ИИ-агента на <span class="inline-tag">#брейншторм</span></div></div>
+            <div class="bubble-row left"><div class="bubble outline">Хочешь слить все наши идеи непонятно кому?</div></div>
+            <div class="bubble-row right"><div class="bubble accent">Ты что! В <span class="inline-tag">#аркхаб</span> никто не проберется</div></div>
+            <div class="bubble-row left"><div class="bubble outline">Внутренний агент и защита от взлома?!</div></div>
+            <div class="bubble-row right"><div class="bubble solid">Именно так, погнали!</div></div>
+          </div>
+          <div class="chat-scene" id="scene-3">
+            <div class="bubble-row right"><div class="bubble solid">Отправляю на подпись [документ]</div></div>
+            <div class="bubble-row left"><div class="bubble outline">Прямо в чат?</div></div>
+            <div class="bubble-row right"><div class="bubble accent">Ага, мы же в <span class="inline-tag">#аркхаб</span></div></div>
+            <div class="bubble-row left"><div class="bubble outline">Точно, здесь же кворумная подпись</div></div>
+            <div class="bubble-row right"><div class="bubble solid">Именно! Доступ только у нас</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="button-group">
+        <button class="btn-main">Начать бесплатно</button>
+        <button type="button" class="btn-secondary" id="heroHowBtn">Как это работает</button>
+      </div>
+    </div>
+
+    <div class="right-col">
+      <div class="right-top-content">
+        <div class="sandbox-label">Интерактивный демо-стенд</div>
+        <div class="sandbox-instruction">
+          Попробуйте сами: введите секретное сообщение в демо-чате ниже, чтобы увидеть, как АркХаб шифрует данные на вашем устройстве.
+        </div>
+      </div>
+      <div class="sandbox-wrapper">
+        <div class="sandbox-sidebar">
+          <button class="tab-btn active" data-tab="encryption">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Шифрование
+          </button>
+          <button class="tab-btn" data-tab="feed">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v3H4zM4 9h16v3H4zM4 14h10v3H4z"/></svg> Лента
+          </button>
+          <button class="tab-btn" data-tab="chats">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> Чаты
+          </button>
+          <button class="tab-btn" data-tab="filter">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12" y2="16.01"/></svg> Фильтр
+          </button>
+        </div>
+        <div class="sandbox-main">
+          <div class="sandbox-header">
+            <div class="sandbox-title">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> 
+              arkhub online
+            </div>
+          </div>
+          <div class="sandbox-content">
+            <div class="tab-pane active" id="pane-encryption">
+              <div class="chat-scroll-area">
+                <div class="msg bot">Введите секрет ниже. Нажмите на чипсы для быстрого заполнения.</div>
+                <div class="starter-prompts">
+                  <span class="prompt-chip" data-prompt="Сделка закрыта. Подписи получены.">Сделка закрыта</span>
+                  <span class="prompt-chip" data-prompt="Конфиденциально: код 1234">Секретный код</span>
+                  <span class="prompt-chip" data-prompt="NDA подписан. Кворум 5/8.">Кворум собран</span>
+                </div>
+                <div id="encryption-chat" style="flex:1; display:flex; flex-direction:column;"></div>
+              </div>
+              <div class="input-area">
+                <div class="input-box">
+                  <input type="text" id="enc-input" placeholder="Введите сообщение" autocomplete="off">
+                  <button id="enc-send">Отправить</button>
+                </div>
+              </div>
+            </div>
+            <div class="tab-pane" id="pane-feed">
+              <div class="feed-item">
+                <div class="feed-header"><span class="feed-tag">Важное</span><span class="feed-date">Сегодня</span></div>
+                <div class="feed-title">Обновление политики безопасности</div>
+                <div class="feed-text">С 1 июля все финансовые отчёты должны загружаться исключительно через АркХаб с кворумной подписью.</div>
+              </div>
+              <div class="feed-item">
+                <div class="feed-header"><span class="feed-tag">HR</span><span class="feed-date">Вчера</span></div>
+                <div class="feed-title">Добро пожаловать в команду!</div>
+                <div class="feed-text">Представляем нового старшего юриста — Анну Соколову. Она присоединится к пространству «Alpha».</div>
+              </div>
+            </div>
+            <div class="tab-pane" id="pane-chats">
+              <div class="chat-list">
+                <div class="chat-item">
+                  <div class="chat-ava">АС</div>
+                  <div><div class="chat-name">Анна Соколова</div><div class="chat-preview">Переводим фазу 2 в подписание</div></div>
+                </div>
+                <div class="chat-item">
+                  <div class="chat-ava">ДТ</div>
+                  <div><div class="chat-name">Дмитрий Тарасов</div><div class="chat-preview">📄 Договор_фаза-2.pdf · 2,4 МБ</div></div>
+                </div>
+              </div>
+              <div class="export-bridge">
+                <p>Переслать резюме переговоров в привычный канал?</p>
+                <div class="export-options">
+                  <button class="export-btn">Telegram</button>
+                  <button class="export-btn">Макс</button>
+                </div>
+              </div>
+            </div>
+            <div class="tab-pane" id="pane-filter">
+              <div class="threat-alert">
+                <div class="threat-header">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12" y2="16.01"/></svg> 
+                  Заблокировано
+                </div>
+                <div class="threat-text">Попытка переслать файл <strong>«Финансы_Q3.xlsx»</strong> внешнему получателю. Действие отменено.</div>
+                <button class="threat-action">Запросить исключение</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="page-section" id="features">
+  <div class="feature-header-grid">
+    <div class="feature-header-text">
+      <div class="section-label">Как это работает</div>
+      <h2 class="section-title">Всё для защищённой работы команды</h2>
+      <p class="section-desc">АркХаб объединяет чат, ленту и инструменты подписи в одном защищённом пространстве. Данные шифруются на устройстве и не покидают ваш контур.</p>
+    </div>
+    <div class="feature-header-image-wrap">
+      <img src="new-project.png" alt="Схема защищённой работы в АркХаб: хакер и внешний ИИ заблокированы" class="feature-hero-image">
+    </div>
+  </div>
+
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      </div>
+      <div class="feature-title">Сквозное шифрование</div>
+      <div class="feature-text">Сообщения и файлы шифруются на устройстве отправителя. Серверы видят только шифротекст и хеши.</div>
+      <button type="button" class="feature-btn" data-feature="encryption">
+        Подробнее
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+      </div>
+      <div class="feature-title">Кворумная подпись</div>
+      <div class="feature-text">Документы подписываются несколькими участниками одновременно. Без кворума доступ к файлу закрыт.</div>
+      <button type="button" class="feature-btn" data-feature="quorum">
+        Подробнее
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+      </div>
+      <div class="feature-title">Внутренний ИИ-агент</div>
+      <div class="feature-text">Агент работает внутри контура, помогает с брейнштормом и не передаёт данные внешним моделям.</div>
+      <button type="button" class="feature-btn" data-feature="ai">
+        Подробнее
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+      </div>
+      <div class="feature-title">Защита от утечек</div>
+      <div class="feature-text">Автоматическая блокировка пересылки конфиденциальных файлов внешним получателям с журналом событий.</div>
+      <button type="button" class="feature-btn" data-feature="dlp">
+        Подробнее
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v3H4zM4 9h16v3H4zM4 14h10v3H4z"/></svg>
+      </div>
+      <div class="feature-title">Несоциальная лента</div>
+      <div class="feature-text">Только важные объявления: политики, приказы, найм. Без лайков, комментариев и бесконечной прокрутки.</div>
+      <button type="button" class="feature-btn" data-feature="feed">
+        Подробнее
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<section class="page-section" id="how">
+  <div class="section-label">Процесс внедрения</div>
+  <h2 class="section-title">Четыре шага до защищённого пространства</h2>
+  <p class="section-desc">Развёртывание занимает минуты. Ключи генерируются на устройстве, а сервер не хранит открытые данные.</p>
+  <div class="steps-grid">
+    <div class="step-card">
+      <div class="step-num">01</div>
+      <div class="step-title">Создайте пространство</div>
+      <div class="step-text">Задайте имя, пригласите участников по ссылке. Ключи шифрования генерируются локально.</div>
+      <button type="button" class="step-btn" data-step="step1">Показать</button>
+    </div>
+    <div class="step-card">
+      <div class="step-num">02</div>
+      <div class="step-title">Пригласите команду</div>
+      <div class="step-text">Каждый участник получает персональный ключ. Доступ к чатам и файлам настраивается ролями.</div>
+      <button type="button" class="step-btn" data-step="step2">Показать</button>
+    </div>
+    <div class="step-card">
+      <div class="step-num">03</div>
+      <div class="step-title">Обменивайтесь и подписывайте</div>
+      <div class="step-text">Отправляйте сообщения и документы. Кворумная подпись фиксирует согласие нескольких сторон.</div>
+      <button type="button" class="step-btn" data-step="step3">Показать</button>
+    </div>
+    <div class="step-card">
+      <div class="step-num">04</div>
+      <div class="step-title">Контролируйте доступ</div>
+      <div class="step-text">Фильтр утечек блокирует пересылку внешним получателям. Журнал событий всегда доступен админу.</div>
+      <button type="button" class="step-btn" data-step="step4">Показать</button>
+    </div>
+  </div>
+</section>
+
+<section class="page-section" id="security">
+  <div class="section-label">Безопасность</div>
+  <h2 class="section-title">Шифрование, которое не обойти</h2>
+  <p class="section-desc">АркХаб спроектирован так, чтобы даже администраторы серверов не могли прочитать ваши данные.</p>
+  <div class="security-block">
+    <ul class="security-list">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg><div><strong>E2E-шифрование на устройстве</strong><span>Ключи не покидают клиент. Сервер хранит только шифротекст и метаданные доставки.</span></div></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><div><strong>Кворумная подпись документов</strong><span>Файл считается подписанным только после согласия нужного числа участников (например, 5 из 8).</span></div></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><div><strong>Фильтр внешних пересылок</strong><span>Попытка отправить конфиденциальный файл наружу блокируется автоматически с записью в журнал.</span></div></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><div><strong>Аудит и журналирование</strong><span>Все действия с файлами и подписями фиксируются. Доступ к журналу — только у владельца пространства.</span></div></li>
+    </ul>
+    
+    <div class="export-bridge" style="padding: 40px; text-align: left; background: #fff; border: 1px solid var(--border-soft);">
+      <div id="crypto-proof-widget">
+        <div style="font-family: var(--font-mono); font-size: 11px; font-weight: 700; margin-bottom: 12px; text-transform: uppercase; color: var(--text); display: flex; align-items: center;">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 6px;"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          AES-GCM Man-in-the-Middle Demo
+        </div>
+        <p style="font-size: 11px; color: var(--muted); margin-bottom: 16px; line-height: 1.5;">
+          Введите текст и зашифруйте его. Затем запустите атаку. Терминал покажет, как хакер перехватывает пакет, изменяет его и почему расшифровка на стороне получателя провалится.
+        </p>
+        
+        <div style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px;">
+          <input type="text" id="crypto-input" placeholder="Введите секретное сообщение..." style="width: 100%; padding: 10px; border: 1px solid var(--border-soft); font-family: var(--font-mono); font-size: 12px; outline: none;">
+          <div style="display: flex; gap: 8px;">
+            <button id="btn-encrypt" style="flex: 1; font-family: var(--font-mono); font-size: 11px; font-weight: 700; padding: 10px; background: var(--text); color: var(--bg); border: none; cursor: pointer;">Зашифровать (Отправить)</button>
+            <button id="btn-attack" style="flex: 1; font-family: var(--font-mono); font-size: 11px; font-weight: 700; padding: 10px; background: #fff; color: #cc0000; border: 1px solid #cc0000; cursor: pointer; display: none;">Симулировать атаку</button>
+          </div>
+        </div>
+        
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px;">
+          <div>
+            <div style="font-family: var(--font-mono); font-size: 9px; font-weight: 700; text-transform: uppercase; color: var(--muted); margin-bottom: 4px;">Сеть (Норма)</div>
+            <div id="crypto-log-normal" style="font-family: var(--font-mono); font-size: 10px; color: var(--muted); height: 180px; overflow-y: auto; background: var(--surface); padding: 8px; border: 1px solid var(--border-soft); word-break: break-all; line-height: 1.4;">
+              Ожидание...
+            </div>
+          </div>
+          <div>
+            <div style="font-family: var(--font-mono); font-size: 9px; font-weight: 700; text-transform: uppercase; color: #cc0000; margin-bottom: 4px;">Перехват (Хакер)</div>
+            <div id="crypto-log-hacker" style="font-family: var(--font-mono); font-size: 10px; color: #cc0000; height: 180px; overflow-y: auto; background: #fff5f5; padding: 8px; border: 1px solid #ffcccc; word-break: break-all; line-height: 1.4;">
+              Ожидание...
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top: 16px; font-size: 11px; color: var(--muted);">
+        <p style="margin-bottom: 8px;">Технические детали архитектуры и протоколы описаны в Technical Report.</p>
+        <a href="https://github.com/your-org/arkhub-technical-report" target="_blank" rel="noopener noreferrer" class="btn-main" style="display: block; width: 100%; padding: 14px 0; font-size: 12px; text-align: center; text-decoration: none;">
+          Открыть Technical Report (GitHub)
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page-section" id="usecases">
+  <div class="section-label">Сценарии</div>
+  <h2 class="section-title">Для команд, которым важна тайна</h2>
+  <p class="section-desc">Юристы, финансисты, HR и инженеры — все работают в одном защищённом пространстве.</p>
+  <div class="usecases-grid">
+    <div class="usecase-card">
+      <div class="usecase-tag">Legal</div>
+      <div class="usecase-title">Юридические сделки</div>
+      <div class="usecase-text">Согласование договоров, кворумная подпись и защита от пересылки документов третьим лицам.</div>
+    </div>
+    <div class="usecase-card">
+      <div class="usecase-tag">Finance</div>
+      <div class="usecase-title">Финансовая отчётность</div>
+      <div class="usecase-text">Отчёты загружаются только через АркХаб. Доступ к цифрам — по ролям и кворуму.</div>
+    </div>
+    <div class="usecase-card">
+      <div class="usecase-tag">HR</div>
+      <div class="usecase-title">Найм и кадры</div>
+      <div class="usecase-text">Офферы, NDA и персональные данные сотрудников шифруются на устройстве HR-специалиста.</div>
+    </div>
+    <div class="usecase-card">
+      <div class="usecase-tag">R&D</div>
+      <div class="usecase-title">Инженерные брейнштормы</div>
+      <div class="usecase-text">Идеи и прототипы обсуждаются с внутренним ИИ-агентом без риска утечки наружу.</div>
+    </div>
+  </div>
+  
+  <div class="usecase-image-wrap">
+    <img src="krea-68061e9c-2e12-4691-ae3d-fc2afa34c0bd.png" alt="Защищённое пространство АркХаб" class="usecase-image">
+  </div>
+</section>
+
+<section class="page-section" id="pricing">
+  <div class="section-label">Стоимость</div>
+  <h2 class="section-title">Прозрачные тарифы</h2>
+  <p class="section-desc">Начните бесплатно. Все тарифы включают сквозное шифрование.</p>
+  <div class="pricing-grid">
+    <div class="pricing-card">
+      <div class="pricing-name">Старт</div>
+      <div class="pricing-price">0 ₽<small>/мес</small></div>
+      <div class="pricing-desc">Для небольших команд до 5 человек.</div>
+      <ul class="pricing-features">
+        <li>Сквозное шифрование</li>
+        <li>1 пространство</li>
+        <li>Чат и лента</li>
+        <li>Базовый фильтр пересылок</li>
+        <li>Журнал событий за 7 дней</li>
+      </ul>
+      <button class="pricing-btn">Начать бесплатно</button>
+    </div>
+    <div class="pricing-card featured">
+      <div class="pricing-name">Команда</div>
+      <div class="pricing-price">490 ₽<small>/чел/мес</small></div>
+      <div class="pricing-desc">Для растущих команд до 50 человек.</div>
+      <ul class="pricing-features">
+        <li>Всё из тарифа «Старт»</li>
+        <li>Кворумная подпись документов</li>
+        <li>Внутренний ИИ-агент</li>
+        <li>Расширенный фильтр утечек</li>
+        <li>Журнал событий за 90 дней</li>
+        <li>Экспорт в Telegram и Макс</li>
+      </ul>
+      <button class="pricing-btn">Выбрать тариф</button>
+    </div>
+    <div class="pricing-card">
+      <div class="pricing-name">Enterprise</div>
+      <div class="pricing-price">По запросу</div>
+      <div class="pricing-desc">Для крупных организаций и холдингов.</div>
+      <ul class="pricing-features">
+        <li>Всё из тарифа «Команда»</li>
+        <li>Выделенный контур / on-premise</li>
+        <li>SSO и LDAP-интеграция</li>
+        <li>Неограниченный журнал событий</li>
+        <li>Выделенная поддержка 24/7</li>
+        <li>Юридический SLA</li>
+      </ul>
+      <button class="pricing-btn">Связаться</button>
+    </div>
+  </div>
+</section>
+
+<section class="page-section" id="faq">
+  <div class="section-label">Вопросы</div>
+  <h2 class="section-title">Частозадаваемые вопросы</h2>
+  <div class="faq-list" style="margin-top: 48px;">
+    <div class="faq-item">
+      <button class="faq-question">
+        Как предотвратить утечку финансовых данных?
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      </button>
+      <div class="faq-answer">Встроенный DLP-фильтр автоматически блокирует отправку файлов с грифом «Конфиденциально» внешним контактам. Каждая попытка фиксируется в журнале безопасности с указанием сотрудника и времени.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question">
+        Что произойдет, если серверы взломают?
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      </button>
+      <div class="faq-answer">Злоумышленники получат доступ только к зашифрованному набору символов. Расшифровать данные невозможно без приватных ключей, которые хранятся исключительно на устройствах ваших сотрудников.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question">
+        Насколько сложно перенести данные из Telegram?
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      </button>
+      <div class="faq-answer">Переход занимает от нескольких часов до двух дней. Мы поможем импортировать историю переписок и файлы, которые сразу будут зашифрованы. Бизнес-процессы не останавливаются.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question">
+        Подходит ли решение для работы с NDA и гостайной?
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      </button>
+      <div class="faq-answer">Да. Тариф Enterprise позволяет развернуть АркХаб на ваших серверах (on-premise), что соответствует требованиям 152-ФЗ и внутренним политикам безопасности крупных холдингов.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question">
+        Как подписывать сделки с партнёрами из других городов?
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      </button>
+      <div class="faq-answer">Кворумная подпись позволяет каждой стороне поставить криптографическую подпись прямо в интерфейсе. Документ вступает в силу после сбора нужного числа подписей, без пересылки бумажных оригиналов.</div>
+    </div>
+  </div>
+</section>
+
+<section class="page-section" id="contact">
+  <div class="section-label">Связаться</div>
+  <h2 class="section-title">Запросите демонстрацию</h2>
+  <div class="contact-grid" style="margin-top: 48px;">
+    <form class="contact-form" onsubmit="event.preventDefault(); alert('Заявка отправлена. Мы свяжемся с вами.');">
+      <div class="form-group"><label for="name">Имя</label><input type="text" id="name" placeholder="Анна Соколова" required></div>
+      <div class="form-group"><label for="email">Рабочая почта</label><input type="email" id="email" placeholder="anna@company.ru" required></div>
+      <div class="form-group"><label for="company">Компания</label><input type="text" id="company" placeholder="Alpha Group" required></div>
+      <div class="form-group"><label for="size">Размер команды</label><select id="size"><option>1–10</option><option>11–50</option><option>51–200</option><option>200+</option></select></div>
+      <div class="form-group"><label for="message">Комментарий</label><textarea id="message" placeholder="Расскажите о вашей задаче"></textarea></div>
+      <button type="submit" class="form-submit">Отправить заявку</button>
+    </form>
+    <div class="contact-info">
+      <h3>Свяжитесь с нами</h3>
+      <div class="contact-detail"><strong>Почта:</strong> hello@arkhub.example</div>
+      <div class="contact-detail"><strong>Безопасность:</strong> security@arkhub.example</div>
+      <div class="contact-detail"><strong>Телефон:</strong> +7 (495) 000-00-00</div>
+      <div class="contact-detail"><strong>Офис:</strong> Москва, Пресненская наб., 12</div>
+      <div style="margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--border-soft);"><p style="font-size: 12px; margin-bottom: 0;">Мы отвечаем в течение одного рабочего дня. Все обращения шифруются.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div><div class="footer-brand">АРКХАБ</div></div>
+    <div class="footer-col"><h4>Продукт</h4><ul><li><a href="#features">Как это работает</a></li><li><a href="#how">Процесс внедрения</a></li><li><a href="#pricing">Стоимость</a></li></ul></div>
+    <div class="footer-col"><h4>Компания</h4><ul><li><a href="#contact">Контакты</a></li><li><a href="#">Команда</a></li><li><a href="#">Блог</a></li></ul></div>
+    <div class="footer-col"><h4>Ресурсы</h4><ul><li><a href="#">Technical Report</a></li><li><a href="#">Статус сервиса</a></li><li><a href="#">Документация API</a></li><li><a href="#">База знаний</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 АркХаб. Все права защищены.</p>
+    <div class="footer-legal">
+      <a href="#">Политика конфиденциальности</a>
+      <a href="#">Условия использования</a>
+      <a href="#">Обработка данных</a>
+      <a href="#">Статус</a>
+    </div>
+  </div>
+</footer>
+
+<div class="cookie-banner" id="cookieBanner">
+  <div>Мы используем cookie для аналитики. <a href="#">Подробнее</a></div>
+  <div class="cookie-actions">
+    <button class="cookie-btn" id="cookieDecline">Отклонить</button>
+    <button class="cookie-btn accept" id="cookieAccept">Принять</button>
+  </div>
+</div>
+
+<button class="back-to-top" id="backToTop" aria-label="Наверх">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<div class="modal-overlay" id="featureModal">
+  <div class="modal-window" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-header">
+      <div class="modal-header-title" id="modalTitle">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        <span id="modalTitleText">Демонстрация</span>
+      </div>
+      <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Закрыть">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+(function() {
+  'use strict';
+
+  function initHero() {
+    try {
+      var scenes = document.querySelectorAll('.chat-scene');
+      if (!scenes.length) return;
+      var currentScene = 0;
+      setInterval(function() {
+        scenes[currentScene].classList.remove('active');
+        currentScene = (currentScene + 1) % scenes.length;
+        scenes[currentScene].classList.add('active');
+      }, 10000);
+    } catch (e) { console.warn('hero init failed', e); }
+  }
+
+  function initHeroHow() {
+    try {
+      var btn = document.getElementById('heroHowBtn');
+      if (!btn) return;
+      btn.addEventListener('click', function(e) {
+        e.preventDefault();
+        var target = document.getElementById('features');
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    } catch (e) { console.warn('hero how init failed', e); }
+  }
+
+  function initTabs() {
+    try {
+      var tabBtns = document.querySelectorAll('.tab-btn');
+      var tabPanes = document.querySelectorAll('.tab-pane');
+      tabBtns.forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          tabBtns.forEach(function(b) { b.classList.remove('active'); });
+          tabPanes.forEach(function(p) { p.classList.remove('active'); });
+          btn.classList.add('active');
+          var target = document.getElementById('pane-' + btn.dataset.tab);
+          if (target) target.classList.add('active');
+        });
+      });
+    } catch (e) { console.warn('tabs init failed', e); }
+  }
+
+  function initEncryptionDemo() {
+    try {
+      var encInput = document.getElementById('enc-input');
+      var encSend = document.getElementById('enc-send');
+      var encChat = document.getElementById('encryption-chat');
+      var chatScrollArea = document.querySelector('.chat-scroll-area');
+      if (!encInput || !encSend || !encChat || !chatScrollArea) return;
+
+      document.querySelectorAll('.prompt-chip').forEach(function(chip) {
+        chip.addEventListener('click', function() {
+          encInput.value = chip.getAttribute('data-prompt') || '';
+          encInput.focus();
+        });
+      });
+
+      function generateHash() {
+        var chars = '0123456789abcdef', hash = '';
+        for (var i = 0; i < 32; i++) hash += chars[Math.floor(Math.random() * 16)];
+        return hash + '...';
+      }
+
+      encSend.addEventListener('click', function() {
+        var text = encInput.value.trim();
+        if (!text) return;
+        var userMsg = document.createElement('div');
+        userMsg.className = 'msg user';
+        userMsg.textContent = text;
+        encChat.appendChild(userMsg);
+        encInput.value = '';
+        chatScrollArea.scrollTop = chatScrollArea.scrollHeight;
+        encSend.disabled = true;
+        encSend.textContent = '...';
+        encInput.disabled = true;
+
+        var encryptUi = document.createElement('div');
+        encryptUi.innerHTML = '<div class="encrypt-card"><div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:8px;"><span>Шифрование...</span><span id="pct">0%</span></div><div style="height:2px;background:var(--border-soft);"><div id="fill" style="height:100%;width:0%;background:var(--text);transition:width 0.2s;"></div></div></div>';
+        encChat.appendChild(encryptUi);
+        chatScrollArea.scrollTop = chatScrollArea.scrollHeight;
+
+        var progress = 0;
+        var fill = encryptUi.querySelector('#fill');
+        var pct = encryptUi.querySelector('#pct');
+        var interval = setInterval(function() {
+          progress += Math.floor(Math.random() * 20) + 15;
+          if (progress > 100) progress = 100;
+          fill.style.width = progress + '%';
+          pct.textContent = progress + '%';
+          if (progress >= 100) {
+            clearInterval(interval);
+            setTimeout(function() {
+              encryptUi.remove();
+              var secureMsg = document.createElement('div');
+              secureMsg.className = 'secure-msg';
+              secureMsg.innerHTML = '<div class="secure-header"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Зашифровано</div><div class="secure-hash">HASH: ' + generateHash() + '</div>';
+              encChat.appendChild(secureMsg);
+              chatScrollArea.scrollTop = chatScrollArea.scrollHeight;
+              setTimeout(function() {
+                var botMsg = document.createElement('div');
+                botMsg.className = 'msg bot';
+                botMsg.textContent = 'Этот шифротекст — всё, что видят наши серверы.';
+                encChat.appendChild(botMsg);
+                chatScrollArea.scrollTop = chatScrollArea.scrollHeight;
+                encSend.disabled = false;
+                encSend.textContent = 'Отправить';
+                encInput.disabled = false;
+                encInput.focus();
+              }, 800);
+            }, 200);
+          }
+        }, 100);
+      });
+
+      encInput.addEventListener('keypress', function(e) { if (e.key === 'Enter') encSend.click(); });
+    } catch (e) { console.warn('encryption demo init failed', e); }
+  }
+
+  function initFAQ() {
+    try {
+      document.querySelectorAll('.faq-question').forEach(function(btn) {
+        btn.addEventListener('click', function() { btn.parentElement.classList.toggle('open'); });
+      });
+    } catch (e) { console.warn('faq init failed', e); }
+  }
+
+  function initCookies() {
+    try {
+      var banner = document.getElementById('cookieBanner');
+      function dismiss() {
+        if (banner) banner.classList.remove('visible');
+        try { localStorage.setItem('cookiesAccepted', '1'); } catch(e) {}
+      }
+      var acceptBtn = document.getElementById('cookieAccept');
+      var declineBtn = document.getElementById('cookieDecline');
+      if (acceptBtn) acceptBtn.addEventListener('click', dismiss);
+      if (declineBtn) declineBtn.addEventListener('click', dismiss);
+      if (!localStorage.getItem('cookiesAccepted') && banner) {
+        setTimeout(function() { banner.classList.add('visible'); }, 1500);
+      }
+    } catch (e) { console.warn('cookies init failed', e); }
+  }
+
+  function initBackToTop() {
+    try {
+      var backToTop = document.getElementById('backToTop');
+      if (!backToTop) return;
+      window.addEventListener('scroll', function() {
+        backToTop.classList.toggle('visible', window.scrollY > 600);
+      });
+      backToTop.addEventListener('click', function() {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    } catch (e) { console.warn('backToTop init failed', e); }
+  }
+
+  function initCryptoProof() {
+    try {
+      var input = document.getElementById('crypto-input');
+      var btnEnc = document.getElementById('btn-encrypt');
+      var btnAttack = document.getElementById('btn-attack');
+      var logNormal = document.getElementById('crypto-log-normal');
+      var logHacker = document.getElementById('crypto-log-hacker');
+      
+      if (!input || !btnEnc || !btnAttack || !logNormal || !logHacker) return;
+
+      var currentCiphertext = null;
+      var currentIv = null;
+      var currentKey = null;
+
+      const bufToHex = (buffer) => {
+        return Array.from(new Uint8Array(buffer)).map(b => b.toString(16).padStart(2, '0')).join('');
+      };
+
+      const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+
+      const clearLogs = () => {
+        logNormal.innerHTML = '';
+        logHacker.innerHTML = '';
+      };
+
+      const print = (target, msg, isError = false) => {
+        const color = isError ? '#cc0000' : 'inherit';
+        target.innerHTML += `<div style="margin-bottom: 4px; color: ${color};">> ${msg}</div>`;
+        target.scrollTop = target.scrollHeight;
+      };
+
+      btnEnc.addEventListener('click', async () => {
+        const text = input.value.trim();
+        if (!text) {
+          clearLogs();
+          print(logNormal, '[ERR] Введите текст.', true);
+          return;
+        }
+
+        clearLogs();
+        btnEnc.disabled = true;
+        btnAttack.style.display = 'none';
+
+        try {
+          print(logNormal, '[NET] Генерация ключа AES-GCM (256-bit)...');
+          await sleep(300);
+          
+          currentKey = await window.crypto.subtle.generateKey(
+            { name: "AES-GCM", length: 256 },
+            true,
+            ["encrypt", "decrypt"]
+          );
+          print(logNormal, '[NET] Ключ сгенерирован. Ключ сохранён локально.');
+          
+          print(logNormal, '[NET] Генерация IV (Initialization Vector)...');
+          await sleep(200);
+          currentIv = window.crypto.getRandomValues(new Uint8Array(12));
+          print(logNormal, `[NET] IV: ${bufToHex(currentIv)}`);
+
+          print(logNormal, '[NET] Шифрование сообщения...');
+          await sleep(400);
+          const encodedText = new TextEncoder().encode(text);
+          const ciphertextBuffer = await window.crypto.subtle.encrypt(
+            { name: "AES-GCM", iv: currentIv },
+            currentKey,
+            encodedText
+          );
+
+          currentCiphertext = ciphertextBuffer;
+          
+          const hex = bufToHex(ciphertextBuffer);
+          print(logNormal, `[NET] Ciphertext: ${hex.substring(0, 48)}...`);
+          print(logNormal, '[NET] Пакет сформирован и отправлен в сеть.');
+          
+          btnAttack.style.display = 'block';
+        } catch (err) {
+          print(logNormal, `[ERR] Ошибка: ${err.message}`, true);
+        } finally {
+          btnEnc.disabled = false;
+        }
+      });
+
+      btnAttack.addEventListener('click', async () => {
+        if (!currentCiphertext || !currentIv || !currentKey) return;
+
+        clearLogs();
+        btnAttack.disabled = true;
+        btnEnc.disabled = true;
+
+        try {
+          print(logHacker, '[HACK] Перехват пакета в сети...');
+          await sleep(500);
+          
+          const originalHex = bufToHex(currentCiphertext);
+          print(logHacker, `[HACK] Получен пакет. Ciphertext: ${originalHex.substring(0, 32)}...`);
+          await sleep(400);
+
+          print(logHacker, '[HACK] Взлом: изменение одного байта...');
+          await sleep(400);
+          
+          const corruptedCiphertext = currentCiphertext.slice(0);
+          const view = new Uint8Array(corruptedCiphertext);
+          const byteIndex = Math.floor(view.length / 2);
+          view[byteIndex] = view[byteIndex] ^ 0xFF;
+          
+          const corruptedHex = bufToHex(corruptedCiphertext);
+          print(logHacker, `[HACK] Байт #${byteIndex} изменён.`, true);
+          print(logHacker, `[HACK] Новый Ciphertext: ${corruptedHex.substring(0, 32)}...`);
+          
+          await sleep(600);
+
+          print(logNormal, '[NET] Получатель: получен пакет из сети.');
+          await sleep(400);
+          print(logNormal, '[NET] Получатель: попытка расшифровки...');
+          await sleep(600);
+
+          await window.crypto.subtle.decrypt(
+            { name: "AES-GCM", iv: currentIv },
+            currentKey,
+            corruptedCiphertext
+          );
+
+          print(logNormal, '[FAIL] ОШИБКА: Текст расшифрован! Атака удалась.', true);
+          print(logHacker, '[HACK] Атака удалась! Данные скомпрометированы.', true);
+
+        } catch (err) {
+          await sleep(400);
+          print(logNormal, '[DEFEND] БЛОКИРОВКА: Ошибка аутентификации GCM.', true);
+          print(logNormal, '[DEFEND] Система обнаружила подмену данных и отклонила пакет.');
+          
+          print(logHacker, '[HACK] АТАКА ПРОВАЛЕНА.', true);
+          print(logHacker, `[HACK] Криптографическая подпись (Auth Tag) не совпала.`);
+          print(logHacker, `[HACK] Ошибка: ${err.name}`);
+        } finally {
+          btnAttack.disabled = false;
+          btnEnc.disabled = false;
+          btnAttack.style.display = 'none';
+        }
+      });
+    } catch (e) { console.warn('crypto proof init failed', e); }
+  }
+
+  function initAll() {
+    initHero();
+    initHeroHow();
+    initTabs();
+    initEncryptionDemo();
+    initFAQ();
+    initCookies();
+    initBackToTop();
+    initCryptoProof();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initAll);
+  } else {
+    initAll();
+  }
+})();
+</script>
+
+<script>
+(function() {
+  'use strict';
+
+  var featureData = {
+    encryption: {
+      title: 'Сквозное шифрование',
+      slogan: 'Данные принадлежат только вам.',
+      desc: 'Представьте, что вы отправляете коллеге не сам документ, а надёжный сейф с кодовым замком. Сквозное шифрование работает именно так: сообщения и файлы превращаются в нечитаемый набор символов прямо на вашем устройстве. В сеть уходит только этот «цифровой шум», а ключ от сейфа есть только у вас и получателя. Даже администраторы серверов АркХаба не могут открыть этот сейф, потому что у них физически нет кода.',
+      visual: '<div class="anim-flow"><div class="anim-node active">Устройство А<br><small style="font-weight:400;color:var(--muted);">открытый текст</small></div><div class="anim-arrow">→</div><div style="display:flex;flex-direction:column;align-items:center;gap:6px;"><div class="anim-packet">a8f3...9c2e</div><div class="anim-packet">7b1d...4f6a</div><div class="anim-packet">e2c9...8b3d</div></div><div class="anim-arrow">→</div><div class="anim-node">Сеть / Интернет<br><small style="font-weight:400;color:var(--muted);">только шифротекст</small></div><div class="anim-arrow">→</div><div class="anim-node active">Устройство Б<br><small style="font-weight:400;color:var(--muted);">дешифровка локально</small></div></div>',
+      details: `
+        <p style="margin-bottom: 16px; font-size: 14px; line-height: 1.7;">В обычных мессенджерах сообщение по пути к получателю проходит через сервер, где его технически можно прочитать. В АркХабе этот этап исключён. Узел А шифрует файл уникальным сессионным ключом, передаёт его по P2P-каналу, а Узел Б дешифрует данные локально. Сервер видит только пакеты с хешами и временными метками.</p>
+        <p style="margin-bottom: 16px; font-size: 14px; line-height: 1.7;">Эта архитектура гарантирует, что даже при компрометации сетевого узла злоумышленник не получит доступ к информации. Он перехватит лишь набор случайных символов, который невозможно расшифровать без закрытых ключей, хранящихся на устройствах участников.</p>
+      `
+    },
+    quorum: {
+      title: 'Кворумная подпись',
+      slogan: 'Никаких единоличных решений.',
+      desc: 'Кворум — это минимальное число участников, без которого принятие важного решения невозможно. В корпоративной среде это аналог банковской ячейки, которую можно открыть только двумя ключами одновременно. Критически важные документы (NDA, договоры, финансовые согласования) в АркХабе требуют подписи нескольких человек. Используется пороговая криптография (схема «k из n»).',
+      visual: '<div class="anim-quorum"><div class="anim-doc">ДОГОВОР NDA · Фаза 2</div><div class="anim-avatars"><div class="anim-avatar signed">АС</div><div class="anim-avatar signed">ДТ</div><div class="anim-avatar" id="qAv1">МК</div><div class="anim-avatar" id="qAv2">ИП</div><div class="anim-avatar" id="qAv3">СВ</div></div><div class="anim-progress" id="qProgress">Ожидание подписи: 2 из 5</div></div>',
+      details: `
+        <p style="margin-bottom: 16px; font-size: 14px; line-height: 1.7;">Схема «k из n» означает, что для утверждения документа нужно собрать «k» подписей из общего числа «n» участников. Как только подписание начинается, файл блокируется для любых изменений. Каждый участник ставит свою часть криптографической подписи на своём устройстве. Пока не набрано нужное количество частей, документ не считается валидным и доступ к нему закрыт.</p>
+        <p style="margin-bottom: 12px; font-size: 14px; line-height: 1.7;">Посмотрите, как это выглядит на практике для договора с порогом 3 из 5:</p>
+        <table style="width: 100%; border-collapse: collapse; margin-bottom: 16px; font-size: 13px;">
+          <thead>
+            <tr style="border-bottom: 1px solid var(--text); text-align: left;">
+              <th style="padding: 8px 0;">Статус подписи</th>
+              <th style="padding: 8px 0;">Количество</th>
+              <th style="padding: 8px 0;">Результат</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom: 1px dashed var(--border-soft);">
+              <td style="padding: 8px 0;">Ожидание</td>
+              <td>1 из 3</td>
+              <td>Документ закрыт</td>
+            </tr>
+            <tr style="border-bottom: 1px dashed var(--border-soft);">
+              <td style="padding: 8px 0;">В процессе</td>
+              <td>2 из 3</td>
+              <td>Документ закрыт</td>
+            </tr>
+            <tr>
+              <td style="padding: 8px 0;">Кворум собран</td>
+              <td>3 из 3</td>
+              <td style="font-weight:700;">Утверждено</td>
+            </tr>
+          </tbody>
+        </table>
+        <p style="font-size: 14px; line-height: 1.7;">Такая система исключает риск подделки или единоличного удаления важных данных одним недобросовестным сотрудником.</p>
+      `,
+      animate: function() {
+        var avatars = [document.getElementById('qAv1'), document.getElementById('qAv2'), document.getElementById('qAv3')];
+        var progress = document.getElementById('qProgress');
+        if (!progress) return function(){};
+        var signed = 2, i = 0;
+        var interval = setInterval(function() {
+          if (i >= avatars.length || !avatars[i]) {
+            clearInterval(interval);
+            progress.textContent = '✅ Утверждено / Подписано';
+            progress.style.color = '#2a7a2a';
+            return;
+          }
+          avatars[i].classList.add('signed');
+          signed++;
+          progress.textContent = 'Ожидание подписи: ' + signed + ' из 5';
+          i++;
+        }, 900);
+        return function() { clearInterval(interval); };
+      }
+    },
+    ai: {
+      title: 'Внутренний ИИ-агент',
+      slogan: 'Мощь ИИ без утечек.',
+      desc: 'Сегодня многие компании используют нейросети для анализа документов или брейнштормов. Однако при работе с публичными ИИ (вроде ChatGPT) вы отправляете свои данные на сторонние серверы. В АркХабе встроенный ассистент работает изолированно внутри инфраструктуры компании.',
+      visual: `
+        <div class="anim-ai-container">
+          <div class="anim-ai-node">
+            <div class="anim-ai-node-header">
+              <span>Локальный контур</span>
+              <div class="anim-ai-status-dot"></div>
+            </div>
+            <div class="anim-ai-node-body">
+              AI_MODEL<br>
+              <span style="color: var(--text); font-weight: 700;">ACTIVE &amp; ISOLATED</span>
+            </div>
+          </div>
+          <div style="font-size: 18px; color: var(--muted);">↓</div>
+          <div class="anim-ai-node" style="border-color: #cc0000; background: var(--surface);">
+            <div class="anim-ai-node-header" style="color: #cc0000; border-bottom-color: #cc0000;">
+              <span>Внешние API</span>
+            </div>
+            <div class="anim-ai-node-body" style="color: #cc0000;">
+              CONNECTION BLOCKED
+            </div>
+          </div>
+        </div>
+      `,
+      details: `
+        <p style="margin-bottom: 16px; font-size: 14px; line-height: 1.7;">Агент использует локальные модели, развёрнутые на ваших серверах. Запросы и контекст не отправляются во внешние API вроде OpenAI или Yandex. Интерфейс остаётся привычным — это обычный чат с ИИ, но с плашкой «Локальный контур: данные не покидают компанию».</p>
+        <p style="margin-bottom: 12px; font-size: 14px; line-height: 1.7;">Сравните два подхода к работе с ИИ:</p>
+        <table style="width: 100%; border-collapse: collapse; margin-bottom: 16px; font-size: 13px;">
+          <thead>
+            <tr style="border-bottom: 1px solid var(--text); text-align: left;">
+              <th style="padding: 8px 0;">Параметр</th>
+              <th style="padding: 8px 0;">Публичный ИИ</th>
+              <th style="padding: 8px 0;">АркХаб</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom: 1px dashed var(--border-soft);">
+              <td style="padding: 8px 0;">Где обрабатываются данные</td>
+              <td>На серверах вендора</td>
+              <td style="font-weight:700;">В вашем контуре</td>
+            </tr>
+            <tr style="border-bottom: 1px dashed var(--border-soft);">
+              <td style="padding: 8px 0;">Обучение на ваших данных</td>
+              <td>Возможно</td>
+              <td style="font-weight:700;">Исключено</td>
+            </tr>
+            <tr>
+              <td style="padding: 8px 0;">Риск утечки</td>
+              <td>Высокий</td>
+              <td style="font-weight:700;">Минимальный</td>
+            </tr>
+          </tbody>
+        </table>
+        <p style="font-size: 14px; line-height: 1.7;">Вы получаете ускорение рутинных задач (суммаризация встреч, поиск по базе знаний) при полном сохранении коммерческой тайны.</p>
+      `
+    },
+    dlp: {
+      title: 'Защита от утечек',
+      slogan: 'Полный контроль на периметре.',
+      desc: 'Data Loss Prevention (DLP) — это автоматизированная система, которая предотвращает несанкционированную передачу конфиденциальных данных. В АркХабе она работает как умный швейцар на входе, который проверяет каждый файл, покидающий здание компании.',
+      visual: '<div class="anim-dlp"><div class="anim-shield"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12" y2="16.01"/></svg></div><div class="anim-blocked">ПЕРЕСЫЛКА ЗАПРЕЩЕНА</div><div class="anim-log"><div class="anim-log-line">12:04 · <span>БЛОК</span> · Финансы_Q3.xlsx</div><div class="anim-log-line">11:47 · <span>БЛОК</span> · NDA_Alpha.pdf</div><div class="anim-log-line">10:22 · OK · Договор_фаза-2.pdf</div></div></div>',
+      details: `
+        <p style="margin-bottom: 16px; font-size: 14px; line-height: 1.7;">Система анализирует тип файла (например, финансовый отчёт или NDA) и личность получателя. Если сотрудник пытается переслать конфиденциальный документ внешнему контакту или скопировать его небезопасным способом, срабатывает блокировка. Каждое такое действие фиксируется в защищённом журнале событий (Audit Log).</p>
+        <p style="margin-bottom: 12px; font-size: 14px; line-height: 1.7;">Пример работы фильтра при попытке отправить файл:</p>
+        <ol style="margin-left: 20px; margin-bottom: 16px; font-size: 14px; line-height: 1.7;">
+          <li style="margin-bottom: 6px;">Сотрудник нажимает «Поделиться» для файла <em>«Финансы_Q3.xlsx»</em>.</li>
+          <li style="margin-bottom: 6px;">DLP-система распознаёт метку «Конфиденциально» и внешний email получателя.</li>
+          <li style="margin-bottom: 6px;">Отправка блокируется, а сотрудник видит окно: «Файл защищён политикой безопасности».</li>
+          <li>Запись об инциденте мгновенно поступает администратору безопасности.</li>
+        </ol>
+        <p style="font-size: 14px; line-height: 1.7;">В результате вы всегда знаете, кто и когда пытался вынести данные, и уверены, что информация не уйдёт на сторону.</p>
+      `
+    },
+    feed: {
+      title: 'Несоциальная лента',
+      slogan: 'Только важное. Ноль цифрового шума.',
+      desc: 'Современные соцсети построены на алгоритмах, которые подсовывают развлекательный контент, чтобы удержать ваше внимание. АркХаб использует принцип «сверху вниз» и полностью исключает социальное взаимодействие. Здесь нет лайков, комментариев или шеров.',
+      visual: '<div class="anim-feed"><div class="anim-feed-item"><strong>Обновление политики</strong><em>Важное · Сегодня</em></div><div class="anim-feed-item"><strong>Добро пожаловать!</strong><em>HR · Вчера</em></div><div class="anim-feed-item"><strong>Финансовые отчёты Q3</strong><em>Finance · 2 дня назад</em></div></div>',
+      details: `
+        <p style="margin-bottom: 16px; font-size: 14px; line-height: 1.7;">Права на публикацию есть только у администраторов или HR. Остальные пользователи видят строго хронологический список: политики, приказы, новости найма. Здесь нет алгоритмов, которые могут «спрятать» важный пост или подсунуть развлекательный контент вместо рабочего объявления.</p>
+        <p style="margin-bottom: 12px; font-size: 14px; line-height: 1.7;">Взгляните на разницу в фокусе:</p>
+        <table style="width: 100%; border-collapse: collapse; margin-bottom: 16px; font-size: 13px;">
+          <thead>
+            <tr style="border-bottom: 1px solid var(--text); text-align: left;">
+              <th style="padding: 8px 0;">Обычная соцсеть</th>
+              <th style="padding: 8px 0;">Лента АркХаб</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom: 1px dashed var(--border-soft);">
+              <td style="padding: 8px 0;">Алгоритмическая выдача</td>
+              <td style="font-weight:700;">Строгая хронология</td>
+            </tr>
+            <tr style="border-bottom: 1px dashed var(--border-soft);">
+              <td style="padding: 8px 0;">Лайки и комментарии</td>
+              <td style="font-weight:700;">Отсутствуют</td>
+            </tr>
+            <tr>
+              <td style="padding: 8px 0;">Цель — удержать внимание</td>
+              <td style="font-weight:700;">Цель — донести информацию</td>
+            </tr>
+          </tbody>
+        </table>
+        <p style="font-size: 14px; line-height: 1.7;">Это даёт 100% гарантию того, что сотрудник увидел важную информацию, и полностью исключает отвлекающие факторы из рабочего процесса.</p>
+      `
+    },
+    step1: {
+      title: 'Шаг 01: Создайте пространство',
+      slogan: 'Ваш личный защищённый контур.',
+      desc: 'При первом входе вы создаёте изолированное пространство для команды. На этом этапе генерируется мастер-ключ, который никогда не покидает ваше устройство.',
+      visual: `
+        <div class="gui-mockup">
+          <div class="gui-header">
+            <span>Новое пространство</span>
+            <span>Шаг 1 из 4</span>
+          </div>
+          <div class="gui-body">
+            <div style="font-size: 12px; font-weight: 600; margin-bottom: 4px;">Название компании или отдела</div>
+            <div class="gui-input">Alpha Group · M&A</div>
+            <div style="font-size: 12px; font-weight: 600; margin-top: 8px; margin-bottom: 4px;">Политика безопасности</div>
+            <div class="gui-row"><span>Сквозное шифрование</span><span class="gui-check">✓ Вкл</span></div>
+            <div class="gui-row"><span>Кворумная подпись</span><span class="gui-check">✓ Вкл</span></div>
+            <div class="gui-row"><span>Фильтр утечек</span><span class="gui-check">✓ Вкл</span></div>
+            <div class="gui-btn" style="margin-top: 12px;">Создать защищённое пространство</div>
+          </div>
+        </div>
+      `,
+      details: `<p style="font-size: 14px; line-height: 1.7;">После нажатия кнопки система сгенерирует пару ключей (публичный и приватный). Публичный ключ нужен для шифрования входящих сообщений, а приватный останется только у вас. Потеря устройства означает потерю доступа, поэтому система сразу предложит создать зашифрованную резервную копию.</p>`
+    },
+    step2: {
+      title: 'Шаг 02: Пригласите команду',
+      slogan: 'Каждому участнику — свой ключ.',
+      desc: 'Вы отправляете коллегам ссылку-приглашение. При переходе по ней на устройстве коллеги генерируется его персональный криптографический ключ.',
+      visual: `
+        <div class="gui-mockup">
+          <div class="gui-header">
+            <span>Управление доступом</span>
+            <span>Шаг 2 из 4</span>
+          </div>
+          <div class="gui-body">
+            <div class="gui-row">
+              <div><strong>Анна Соколова</strong><br><small style="color:var(--muted);">Юрист</small></div>
+              <span class="gui-check">✓ Ключ создан</span>
+            </div>
+            <div class="gui-row">
+              <div><strong>Дмитрий Тарасов</strong><br><small style="color:var(--muted);">Финансы</small></div>
+              <span class="gui-check">✓ Ключ создан</span>
+            </div>
+            <div class="gui-row">
+              <div><strong>Мария Ковалёва</strong><br><small style="color:var(--muted);">R&D</small></div>
+              <span style="color:var(--muted);">Ожидание...</span>
+            </div>
+            <div class="gui-input" style="margin-top: 8px;">https://arkhub.link/join/x8f-2k9a</div>
+            <div class="gui-btn" style="margin-top: 12px;">Скопировать ссылку-приглашение</div>
+          </div>
+        </div>
+      `,
+      details: `<p style="font-size: 14px; line-height: 1.7;">Вы можете управлять ролями: администратор, редактор, наблюдатель. Каждая роль определяет, к каким чатам и файлам участник имеет доступ. Если устройство сотрудника скомпрометировано, вы можете отозвать его ключ в один клик, и он больше не сможет расшифровывать новые сообщения.</p>`
+    },
+    step3: {
+      title: 'Шаг 03: Обменивайтесь и подписывайте',
+      slogan: 'Документы получают статус только после согласия.',
+      desc: 'Когда договор готов, вы отправляете его на кворумную подпись. Участники получают уведомление и ставят свою часть подписи прямо в интерфейсе.',
+      visual: `
+        <div class="gui-mockup">
+          <div class="gui-header">
+            <span>Договор NDA · Фаза 2</span>
+            <span>Кворум: 2 из 3</span>
+          </div>
+          <div class="gui-body">
+            <div class="gui-row">
+              <span>Анна Соколова</span>
+              <span class="gui-check">✓ Подписано</span>
+            </div>
+            <div class="gui-row">
+              <span>Дмитрий Тарасов</span>
+              <span class="gui-check">✓ Подписано</span>
+            </div>
+            <div class="gui-row">
+              <span>Мария Ковалёва</span>
+              <span style="color:var(--muted);">Ожидание...</span>
+            </div>
+            <div style="margin-top: 12px; font-size: 12px; font-weight: 600;">Ваша подпись:</div>
+            <div class="gui-btn">Подписать документ</div>
+          </div>
+        </div>
+      `,
+      details: `<p style="font-size: 14px; line-height: 1.7;">Пока не собрано нужное число подписей, документ заблокирован для скачивания и пересылки. Как только кворум достигнут, система формирует финальный зашифрованный файл с цифровым сертификатом, подтверждающим, кто и когда его подписал.</p>`
+    },
+    step4: {
+      title: 'Шаг 04: Контролируйте доступ',
+      slogan: 'Полная прозрачность действий.',
+      desc: 'Администратор безопасности видит все события в защищённом журнале (Audit Log). Если кто-то пытается обойти правила, система мгновенно реагирует.',
+      visual: `
+        <div class="gui-mockup">
+          <div class="gui-header">
+            <span>Журнал событий</span>
+            <span>Онлайн</span>
+          </div>
+          <div class="gui-body">
+            <div class="gui-row" style="color: #cc0000;">
+              <span>12:04 · Попытка пересылки</span>
+              <strong>БЛОК</strong>
+            </div>
+            <div class="gui-row" style="color: #cc0000;">
+              <span>11:47 · Попытка пересылки</span>
+              <strong>БЛОК</strong>
+            </div>
+            <div class="gui-row">
+              <span>10:22 · Подпись договора</span>
+              <span style="color: #2a7a2a; font-weight: 700;">OK</span>
+            </div>
+            <div class="gui-row">
+              <span>09:15 · Вход в систему</span>
+              <span style="color: #2a7a2a; font-weight: 700;">OK</span>
+            </div>
+            <div class="gui-btn" style="margin-top: 12px;">Экспортировать отчёт</div>
+          </div>
+        </div>
+      `,
+      details: `<p style="font-size: 14px; line-height: 1.7;">Журнал событий защищён от изменения (append-only). Даже администратор не может удалить или подделать запись о том, что файл был отправлен или подписан. Это помогает при внутренних расследованиях и соответствует требованиям комплаенса.</p>`
+    }
+  };
+
+  var modalAnimCleanup = null;
+
+  window.openModal = function(dataKey) {
+    try {
+      var data = featureData[dataKey];
+      if (!data) { console.error('[modal] unknown key:', dataKey); return; }
+      var overlay = document.getElementById('featureModal');
+      var body = document.getElementById('modalBody');
+      var titleEl = document.getElementById('modalTitleText');
+      if (!overlay || !body || !titleEl) { console.error('[modal] missing nodes'); return; }
+
+      titleEl.textContent = data.title;
+      body.innerHTML =
+        '<div class="modal-slogan">' + data.slogan + '</div>' +
+        '<div class="modal-desc">' + data.desc + '</div>' +
+        '<div class="modal-visual">' + data.visual + '</div>' +
+        '<div class="modal-rich-text">' + data.details + '</div>';
+
+      overlay.style.display = 'flex';
+      overlay.style.opacity = '1';
+      overlay.style.pointerEvents = 'auto';
+      overlay.style.zIndex = '999999';
+      document.body.style.overflow = 'hidden';
+
+      if (data.animate) {
+        setTimeout(function() { modalAnimCleanup = data.animate(); }, 350);
+      }
+    } catch (e) {
+      console.error('[modal] open failed:', e);
+    }
+  };
+
+  window.closeModal = function() {
+    try {
+      var overlay = document.getElementById('featureModal');
+      if (!overlay) return;
+      overlay.style.display = 'none';
+      overlay.style.opacity = '0';
+      overlay.style.pointerEvents = 'none';
+      document.body.style.overflow = '';
+      if (modalAnimCleanup) { modalAnimCleanup(); modalAnimCleanup = null; }
+    } catch (e) { console.error('[modal] close failed:', e); }
+  };
+
+  function bindModal() {
+    try {
+      document.querySelectorAll('.feature-btn').forEach(function(btn) {
+        btn.addEventListener('click', function(e) {
+          e.preventDefault();
+          e.stopPropagation();
+          window.openModal(btn.getAttribute('data-feature'));
+        });
+      });
+
+      document.querySelectorAll('.step-btn').forEach(function(btn) {
+        btn.addEventListener('click', function(e) {
+          e.preventDefault();
+          e.stopPropagation();
+          window.openModal(btn.getAttribute('data-step'));
+        });
+      });
+
+      var closeBtn = document.getElementById('modalCloseBtn');
+      if (closeBtn) {
+        closeBtn.addEventListener('click', function(e) {
+          e.preventDefault();
+          window.closeModal();
+        });
+      }
+
+      var overlay = document.getElementById('featureModal');
+      if (overlay) {
+        overlay.addEventListener('click', function(e) {
+          if (e.target === overlay) window.closeModal();
+        });
+      }
+
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') window.closeModal();
+      });
+
+      console.log('[modal] bound to all buttons');
+    } catch (e) { console.error('[modal] bind failed:', e); }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bindModal);
+  } else {
+    bindModal();
+  }
+})();
+</script>
+
+</body>
+</html>

@@ -1084,3 +1084,28 @@
     .footer-legal a { font-size: 11px; }
     .cookie-btn { padding: 8px 16px; }
   }
+
+/* ==========================================================================
+   Сетка «Всё для защищённой работы команды»: 5 карточек без пустых ячеек.
+   Сверху три карточки, снизу две растянуты на половину ряда каждая.
+   ========================================================================== */
+  @media (min-width: 1101px) {
+    #features .features-grid { grid-template-columns: repeat(6, 1fr); }
+    #features .feature-card:nth-child(-n+3) { grid-column: span 2; }
+    #features .feature-card:nth-child(n+4) { grid-column: span 3; }
+    /* третий блок замыкает верхний ряд — нужна нижняя линия сетки */
+    #features .feature-card:nth-child(3) { border-bottom: 1px solid var(--border-soft); }
+    /* пятый блок замыкает ряд — правая линия не нужна */
+    #features .feature-card:nth-child(5) { border-right: none; }
+    /* в широких карточках ограничиваем длину строки для читаемости */
+    #features .feature-card:nth-child(n+4) .feature-text { max-width: 62ch; }
+  }
+
+  @media (min-width: 769px) and (max-width: 1100px) {
+    #features .features-grid { grid-template-columns: repeat(2, 1fr); }
+    /* пятая карточка занимает весь нижний ряд */
+    #features .feature-card:nth-child(5) { grid-column: span 2; border-right: none; }
+    #features .feature-card:nth-child(3),
+    #features .feature-card:nth-child(4) { border-bottom: 1px solid var(--border-soft); }
+    #features .feature-card:nth-child(5) .feature-text { max-width: 62ch; }
+  }
