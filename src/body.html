@@ -1,0 +1,500 @@
+
+
+<a href="#main-content" class="skip-link">Перейти к содержимому</a>
+
+<header>
+  <div class="nav">
+    <a href="#" class="logo">АРКХАБ</a>
+    <div class="nav-links">
+      <a href="#features">Продукт</a>
+      <a href="#team">Команда</a>
+      <a href="#pricing">Стоимость</a>
+    </div>
+    <button class="nav-btn">Начать работу</button>
+  </div>
+</header>
+
+<div class="main-wrapper" id="main-content">
+  <div class="split-layout">
+    <div class="left-col">
+      <div class="left-top-content">
+        <div class="hero-brand">АркХаб</div>
+        <div class="hero-subtitle">
+          <div class="status-dot"></div>
+          Чат. Лента. Несоциальная сеть
+        </div>
+        <div class="chat-window">
+          <div class="chat-scene active" id="scene-1">
+            <div class="bubble-row right"><div class="bubble solid">@ivanov, а ну делись [API-ключом]!</div></div>
+            <div class="bubble-row left"><div class="bubble outline">Не буду. Украдут!</div></div>
+            <div class="bubble-row right"><div class="bubble accent">Глупости не неси. Мы же в <span class="inline-tag">#аркхаб</span></div></div>
+            <div class="bubble-row left"><div class="bubble outline">Чуть не забыл, здесь сквозное шифрование!</div></div>
+            <div class="bubble-row right"><div class="bubble solid">Ага</div></div>
+          </div>
+          <div class="chat-scene" id="scene-2">
+            <div class="bubble-row right"><div class="bubble solid">Коллеги, подключаю @ИИ-агента на <span class="inline-tag">#брейншторм</span></div></div>
+            <div class="bubble-row left"><div class="bubble outline">Хочешь слить все наши идеи непонятно кому?</div></div>
+            <div class="bubble-row right"><div class="bubble accent">Ты что! В <span class="inline-tag">#аркхаб</span> никто не проберется</div></div>
+            <div class="bubble-row left"><div class="bubble outline">Внутренний агент и защита от взлома?!</div></div>
+            <div class="bubble-row right"><div class="bubble solid">Именно так, погнали!</div></div>
+          </div>
+          <div class="chat-scene" id="scene-3">
+            <div class="bubble-row right"><div class="bubble solid">Отправляю на подпись [документ]</div></div>
+            <div class="bubble-row left"><div class="bubble outline">Прямо в чат?</div></div>
+            <div class="bubble-row right"><div class="bubble accent">Ага, мы же в <span class="inline-tag">#аркхаб</span></div></div>
+            <div class="bubble-row left"><div class="bubble outline">Точно, здесь же кворумная подпись</div></div>
+            <div class="bubble-row right"><div class="bubble solid">Именно! Доступ только у нас</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="button-group">
+        <button class="btn-main">Начать бесплатно</button>
+        <button type="button" class="btn-secondary" id="heroHowBtn">Как это работает</button>
+      </div>
+    </div>
+
+    <div class="right-col">
+      <div class="right-top-content">
+        <div class="sandbox-label">Интерактивный демо-стенд</div>
+        <div class="sandbox-instruction">
+          Попробуйте сами: введите секретное сообщение в демо-чате ниже, чтобы увидеть, как АркХаб шифрует данные на вашем устройстве.
+        </div>
+      </div>
+      <div class="sandbox-wrapper">
+        <div class="sandbox-sidebar">
+          <button class="tab-btn active" data-tab="encryption">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Шифрование
+          </button>
+          <button class="tab-btn" data-tab="feed">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v3H4zM4 9h16v3H4zM4 14h10v3H4z"/></svg> Лента
+          </button>
+          <button class="tab-btn" data-tab="chats">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> Чаты
+          </button>
+          <button class="tab-btn" data-tab="filter">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12" y2="16.01"/></svg> Фильтр
+          </button>
+        </div>
+        <div class="sandbox-main">
+          <div class="sandbox-header">
+            <div class="sandbox-title">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> 
+              arkhub online
+            </div>
+          </div>
+          <div class="sandbox-content">
+            <div class="tab-pane active" id="pane-encryption">
+              <div class="chat-scroll-area">
+                <div class="msg bot">Введите секрет ниже. Нажмите на чипсы для быстрого заполнения.</div>
+                <div class="starter-prompts">
+                  <span class="prompt-chip" data-prompt="Сделка закрыта. Подписи получены.">Сделка закрыта</span>
+                  <span class="prompt-chip" data-prompt="Конфиденциально: код 1234">Секретный код</span>
+                  <span class="prompt-chip" data-prompt="NDA подписан. Кворум 5/8.">Кворум собран</span>
+                </div>
+                <div id="encryption-chat" style="flex:1; display:flex; flex-direction:column;"></div>
+              </div>
+              <div class="input-area">
+                <div class="input-box">
+                  <input type="text" id="enc-input" placeholder="Введите сообщение" autocomplete="off">
+                  <button id="enc-send">Отправить</button>
+                </div>
+              </div>
+            </div>
+            <div class="tab-pane" id="pane-feed">
+              <div class="feed-item">
+                <div class="feed-header"><span class="feed-tag">Важное</span><span class="feed-date">Сегодня</span></div>
+                <div class="feed-title">Обновление политики безопасности</div>
+                <div class="feed-text">С 1 июля все финансовые отчёты должны загружаться исключительно через АркХаб с кворумной подписью.</div>
+              </div>
+              <div class="feed-item">
+                <div class="feed-header"><span class="feed-tag">HR</span><span class="feed-date">Вчера</span></div>
+                <div class="feed-title">Добро пожаловать в команду!</div>
+                <div class="feed-text">Представляем нового старшего юриста — Анну Соколову. Она присоединится к пространству «Alpha».</div>
+              </div>
+            </div>
+            <div class="tab-pane" id="pane-chats">
+              <div class="chat-list">
+                <div class="chat-item">
+                  <div class="chat-ava">АС</div>
+                  <div><div class="chat-name">Анна Соколова</div><div class="chat-preview">Переводим фазу 2 в подписание</div></div>
+                </div>
+                <div class="chat-item">
+                  <div class="chat-ava">ДТ</div>
+                  <div><div class="chat-name">Дмитрий Тарасов</div><div class="chat-preview">📄 Договор_фаза-2.pdf · 2,4 МБ</div></div>
+                </div>
+              </div>
+              <div class="export-bridge">
+                <p>Переслать резюме переговоров в привычный канал?</p>
+                <div class="export-options">
+                  <button class="export-btn">Telegram</button>
+                  <button class="export-btn">Макс</button>
+                </div>
+              </div>
+            </div>
+            <div class="tab-pane" id="pane-filter">
+              <div class="threat-alert">
+                <div class="threat-header">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12" y2="16.01"/></svg> 
+                  Заблокировано
+                </div>
+                <div class="threat-text">Попытка переслать файл <strong>«Финансы_Q3.xlsx»</strong> внешнему получателю. Действие отменено.</div>
+                <button class="threat-action">Запросить исключение</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="page-section" id="features">
+  <div class="feature-header-grid">
+    <div class="feature-header-text">
+      <div class="section-label">Как это работает</div>
+      <h2 class="section-title">Всё для защищённой работы команды</h2>
+      <p class="section-desc">АркХаб объединяет чат, ленту и инструменты подписи в одном защищённом пространстве. Данные шифруются на устройстве и не покидают ваш контур.</p>
+    </div>
+    <div class="feature-header-image-wrap">
+      <img src="new-project.png" alt="Схема защищённой работы в АркХаб: хакер и внешний ИИ заблокированы" class="feature-hero-image">
+    </div>
+  </div>
+
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      </div>
+      <div class="feature-title">Сквозное шифрование</div>
+      <div class="feature-text">Сообщения и файлы шифруются на устройстве отправителя. Серверы видят только шифротекст и хеши.</div>
+      <button type="button" class="feature-btn" data-feature="encryption">
+        Подробнее
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+      </div>
+      <div class="feature-title">Кворумная подпись</div>
+      <div class="feature-text">Документы подписываются несколькими участниками одновременно. Без кворума доступ к файлу закрыт.</div>
+      <button type="button" class="feature-btn" data-feature="quorum">
+        Подробнее
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+      </div>
+      <div class="feature-title">Внутренний ИИ-агент</div>
+      <div class="feature-text">Агент работает внутри контура, помогает с брейнштормом и не передаёт данные внешним моделям.</div>
+      <button type="button" class="feature-btn" data-feature="ai">
+        Подробнее
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+      </div>
+      <div class="feature-title">Защита от утечек</div>
+      <div class="feature-text">Автоматическая блокировка пересылки конфиденциальных файлов внешним получателям с журналом событий.</div>
+      <button type="button" class="feature-btn" data-feature="dlp">
+        Подробнее
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v3H4zM4 9h16v3H4zM4 14h10v3H4z"/></svg>
+      </div>
+      <div class="feature-title">Несоциальная лента</div>
+      <div class="feature-text">Только важные объявления: политики, приказы, найм. Без лайков, комментариев и бесконечной прокрутки.</div>
+      <button type="button" class="feature-btn" data-feature="feed">
+        Подробнее
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<section class="page-section" id="how">
+  <div class="section-label">Процесс внедрения</div>
+  <h2 class="section-title">Четыре шага до защищённого пространства</h2>
+  <p class="section-desc">Развёртывание занимает минуты. Ключи генерируются на устройстве, а сервер не хранит открытые данные.</p>
+  <div class="steps-grid">
+    <div class="step-card">
+      <div class="step-num">01</div>
+      <div class="step-title">Создайте пространство</div>
+      <div class="step-text">Задайте имя, пригласите участников по ссылке. Ключи шифрования генерируются локально.</div>
+      <button type="button" class="step-btn" data-step="step1">Показать</button>
+    </div>
+    <div class="step-card">
+      <div class="step-num">02</div>
+      <div class="step-title">Пригласите команду</div>
+      <div class="step-text">Каждый участник получает персональный ключ. Доступ к чатам и файлам настраивается ролями.</div>
+      <button type="button" class="step-btn" data-step="step2">Показать</button>
+    </div>
+    <div class="step-card">
+      <div class="step-num">03</div>
+      <div class="step-title">Обменивайтесь и подписывайте</div>
+      <div class="step-text">Отправляйте сообщения и документы. Кворумная подпись фиксирует согласие нескольких сторон.</div>
+      <button type="button" class="step-btn" data-step="step3">Показать</button>
+    </div>
+    <div class="step-card">
+      <div class="step-num">04</div>
+      <div class="step-title">Контролируйте доступ</div>
+      <div class="step-text">Фильтр утечек блокирует пересылку внешним получателям. Журнал событий всегда доступен админу.</div>
+      <button type="button" class="step-btn" data-step="step4">Показать</button>
+    </div>
+  </div>
+</section>
+
+<section class="page-section" id="security">
+  <div class="section-label">Безопасность</div>
+  <h2 class="section-title">Шифрование, которое не обойти</h2>
+  <p class="section-desc">АркХаб спроектирован так, чтобы даже администраторы серверов не могли прочитать ваши данные.</p>
+  <div class="security-block">
+    <ul class="security-list">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg><div><strong>E2E-шифрование на устройстве</strong><span>Ключи не покидают клиент. Сервер хранит только шифротекст и метаданные доставки.</span></div></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><div><strong>Кворумная подпись документов</strong><span>Файл считается подписанным только после согласия нужного числа участников (например, 5 из 8).</span></div></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><div><strong>Фильтр внешних пересылок</strong><span>Попытка отправить конфиденциальный файл наружу блокируется автоматически с записью в журнал.</span></div></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><div><strong>Аудит и журналирование</strong><span>Все действия с файлами и подписями фиксируются. Доступ к журналу — только у владельца пространства.</span></div></li>
+    </ul>
+    
+    <div class="export-bridge" style="padding: 40px; text-align: left; background: #fff; border: 1px solid var(--border-soft);">
+      <div id="crypto-proof-widget">
+        <div style="font-family: var(--font-mono); font-size: 11px; font-weight: 700; margin-bottom: 12px; text-transform: uppercase; color: var(--text); display: flex; align-items: center;">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 6px;"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          AES-GCM Man-in-the-Middle Demo
+        </div>
+        <p style="font-size: 11px; color: var(--muted); margin-bottom: 16px; line-height: 1.5;">
+          Введите текст и зашифруйте его. Затем запустите атаку. Терминал покажет, как хакер перехватывает пакет, изменяет его и почему расшифровка на стороне получателя провалится.
+        </p>
+        
+        <div style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px;">
+          <input type="text" id="crypto-input" placeholder="Введите секретное сообщение..." style="width: 100%; padding: 10px; border: 1px solid var(--border-soft); font-family: var(--font-mono); font-size: 12px; outline: none;">
+          <div style="display: flex; gap: 8px;">
+            <button id="btn-encrypt" style="flex: 1; font-family: var(--font-mono); font-size: 11px; font-weight: 700; padding: 10px; background: var(--text); color: var(--bg); border: none; cursor: pointer;">Зашифровать (Отправить)</button>
+            <button id="btn-attack" style="flex: 1; font-family: var(--font-mono); font-size: 11px; font-weight: 700; padding: 10px; background: #fff; color: #cc0000; border: 1px solid #cc0000; cursor: pointer; display: none;">Симулировать атаку</button>
+          </div>
+        </div>
+        
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px;">
+          <div>
+            <div style="font-family: var(--font-mono); font-size: 9px; font-weight: 700; text-transform: uppercase; color: var(--muted); margin-bottom: 4px;">Сеть (Норма)</div>
+            <div id="crypto-log-normal" style="font-family: var(--font-mono); font-size: 10px; color: var(--muted); height: 180px; overflow-y: auto; background: var(--surface); padding: 8px; border: 1px solid var(--border-soft); word-break: break-all; line-height: 1.4;">
+              Ожидание...
+            </div>
+          </div>
+          <div>
+            <div style="font-family: var(--font-mono); font-size: 9px; font-weight: 700; text-transform: uppercase; color: #cc0000; margin-bottom: 4px;">Перехват (Хакер)</div>
+            <div id="crypto-log-hacker" style="font-family: var(--font-mono); font-size: 10px; color: #cc0000; height: 180px; overflow-y: auto; background: #fff5f5; padding: 8px; border: 1px solid #ffcccc; word-break: break-all; line-height: 1.4;">
+              Ожидание...
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top: 16px; font-size: 11px; color: var(--muted);">
+        <p style="margin-bottom: 8px;">Технические детали архитектуры и протоколы описаны в Technical Report.</p>
+        <a href="https://github.com/your-org/arkhub-technical-report" target="_blank" rel="noopener noreferrer" class="btn-main" style="display: block; width: 100%; padding: 14px 0; font-size: 12px; text-align: center; text-decoration: none;">
+          Открыть Technical Report (GitHub)
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page-section" id="usecases">
+  <div class="section-label">Сценарии</div>
+  <h2 class="section-title">Для команд, которым важна тайна</h2>
+  <p class="section-desc">Юристы, финансисты, HR и инженеры — все работают в одном защищённом пространстве.</p>
+  <div class="usecases-grid">
+    <div class="usecase-card">
+      <div class="usecase-tag">Legal</div>
+      <div class="usecase-title">Юридические сделки</div>
+      <div class="usecase-text">Согласование договоров, кворумная подпись и защита от пересылки документов третьим лицам.</div>
+    </div>
+    <div class="usecase-card">
+      <div class="usecase-tag">Finance</div>
+      <div class="usecase-title">Финансовая отчётность</div>
+      <div class="usecase-text">Отчёты загружаются только через АркХаб. Доступ к цифрам — по ролям и кворуму.</div>
+    </div>
+    <div class="usecase-card">
+      <div class="usecase-tag">HR</div>
+      <div class="usecase-title">Найм и кадры</div>
+      <div class="usecase-text">Офферы, NDA и персональные данные сотрудников шифруются на устройстве HR-специалиста.</div>
+    </div>
+    <div class="usecase-card">
+      <div class="usecase-tag">R&D</div>
+      <div class="usecase-title">Инженерные брейнштормы</div>
+      <div class="usecase-text">Идеи и прототипы обсуждаются с внутренним ИИ-агентом без риска утечки наружу.</div>
+    </div>
+  </div>
+  
+  <div class="usecase-image-wrap">
+    <img src="krea-68061e9c-2e12-4691-ae3d-fc2afa34c0bd.png" alt="Защищённое пространство АркХаб" class="usecase-image">
+  </div>
+</section>
+
+<section class="page-section" id="pricing">
+  <div class="section-label">Стоимость</div>
+  <h2 class="section-title">Прозрачные тарифы</h2>
+  <p class="section-desc">Начните бесплатно. Все тарифы включают сквозное шифрование.</p>
+  <div class="pricing-grid">
+    <div class="pricing-card">
+      <div class="pricing-name">Старт</div>
+      <div class="pricing-price">0 ₽<small>/мес</small></div>
+      <div class="pricing-desc">Для небольших команд до 5 человек.</div>
+      <ul class="pricing-features">
+        <li>Сквозное шифрование</li>
+        <li>1 пространство</li>
+        <li>Чат и лента</li>
+        <li>Базовый фильтр пересылок</li>
+        <li>Журнал событий за 7 дней</li>
+      </ul>
+      <button class="pricing-btn">Начать бесплатно</button>
+    </div>
+    <div class="pricing-card featured">
+      <div class="pricing-name">Команда</div>
+      <div class="pricing-price">490 ₽<small>/чел/мес</small></div>
+      <div class="pricing-desc">Для растущих команд до 50 человек.</div>
+      <ul class="pricing-features">
+        <li>Всё из тарифа «Старт»</li>
+        <li>Кворумная подпись документов</li>
+        <li>Внутренний ИИ-агент</li>
+        <li>Расширенный фильтр утечек</li>
+        <li>Журнал событий за 90 дней</li>
+        <li>Экспорт в Telegram и Макс</li>
+      </ul>
+      <button class="pricing-btn">Выбрать тариф</button>
+    </div>
+    <div class="pricing-card">
+      <div class="pricing-name">Enterprise</div>
+      <div class="pricing-price">По запросу</div>
+      <div class="pricing-desc">Для крупных организаций и холдингов.</div>
+      <ul class="pricing-features">
+        <li>Всё из тарифа «Команда»</li>
+        <li>Выделенный контур / on-premise</li>
+        <li>SSO и LDAP-интеграция</li>
+        <li>Неограниченный журнал событий</li>
+        <li>Выделенная поддержка 24/7</li>
+        <li>Юридический SLA</li>
+      </ul>
+      <button class="pricing-btn">Связаться</button>
+    </div>
+  </div>
+</section>
+
+<section class="page-section" id="faq">
+  <div class="section-label">Вопросы</div>
+  <h2 class="section-title">Частозадаваемые вопросы</h2>
+  <div class="faq-list" style="margin-top: 48px;">
+    <div class="faq-item">
+      <button class="faq-question">
+        Как предотвратить утечку финансовых данных?
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      </button>
+      <div class="faq-answer">Встроенный DLP-фильтр автоматически блокирует отправку файлов с грифом «Конфиденциально» внешним контактам. Каждая попытка фиксируется в журнале безопасности с указанием сотрудника и времени.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question">
+        Что произойдет, если серверы взломают?
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      </button>
+      <div class="faq-answer">Злоумышленники получат доступ только к зашифрованному набору символов. Расшифровать данные невозможно без приватных ключей, которые хранятся исключительно на устройствах ваших сотрудников.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question">
+        Насколько сложно перенести данные из Telegram?
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      </button>
+      <div class="faq-answer">Переход занимает от нескольких часов до двух дней. Мы поможем импортировать историю переписок и файлы, которые сразу будут зашифрованы. Бизнес-процессы не останавливаются.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question">
+        Подходит ли решение для работы с NDA и гостайной?
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      </button>
+      <div class="faq-answer">Да. Тариф Enterprise позволяет развернуть АркХаб на ваших серверах (on-premise), что соответствует требованиям 152-ФЗ и внутренним политикам безопасности крупных холдингов.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question">
+        Как подписывать сделки с партнёрами из других городов?
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      </button>
+      <div class="faq-answer">Кворумная подпись позволяет каждой стороне поставить криптографическую подпись прямо в интерфейсе. Документ вступает в силу после сбора нужного числа подписей, без пересылки бумажных оригиналов.</div>
+    </div>
+  </div>
+</section>
+
+<section class="page-section" id="contact">
+  <div class="section-label">Связаться</div>
+  <h2 class="section-title">Запросите демонстрацию</h2>
+  <div class="contact-grid" style="margin-top: 48px;">
+    <form class="contact-form" onsubmit="event.preventDefault(); alert('Заявка отправлена. Мы свяжемся с вами.');">
+      <div class="form-group"><label for="name">Имя</label><input type="text" id="name" placeholder="Анна Соколова" required></div>
+      <div class="form-group"><label for="email">Рабочая почта</label><input type="email" id="email" placeholder="anna@company.ru" required></div>
+      <div class="form-group"><label for="company">Компания</label><input type="text" id="company" placeholder="Alpha Group" required></div>
+      <div class="form-group"><label for="size">Размер команды</label><select id="size"><option>1–10</option><option>11–50</option><option>51–200</option><option>200+</option></select></div>
+      <div class="form-group"><label for="message">Комментарий</label><textarea id="message" placeholder="Расскажите о вашей задаче"></textarea></div>
+      <button type="submit" class="form-submit">Отправить заявку</button>
+    </form>
+    <div class="contact-info">
+      <h3>Свяжитесь с нами</h3>
+      <div class="contact-detail"><strong>Почта:</strong> hello@arkhub.example</div>
+      <div class="contact-detail"><strong>Безопасность:</strong> security@arkhub.example</div>
+      <div class="contact-detail"><strong>Телефон:</strong> +7 (495) 000-00-00</div>
+      <div class="contact-detail"><strong>Офис:</strong> Москва, Пресненская наб., 12</div>
+      <div style="margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--border-soft);"><p style="font-size: 12px; margin-bottom: 0;">Мы отвечаем в течение одного рабочего дня. Все обращения шифруются.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div><div class="footer-brand">АРКХАБ</div></div>
+    <div class="footer-col"><h4>Продукт</h4><ul><li><a href="#features">Как это работает</a></li><li><a href="#how">Процесс внедрения</a></li><li><a href="#pricing">Стоимость</a></li></ul></div>
+    <div class="footer-col"><h4>Компания</h4><ul><li><a href="#contact">Контакты</a></li><li><a href="#">Команда</a></li><li><a href="#">Блог</a></li></ul></div>
+    <div class="footer-col"><h4>Ресурсы</h4><ul><li><a href="#">Technical Report</a></li><li><a href="#">Статус сервиса</a></li><li><a href="#">Документация API</a></li><li><a href="#">База знаний</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 АркХаб. Все права защищены.</p>
+    <div class="footer-legal">
+      <a href="#">Политика конфиденциальности</a>
+      <a href="#">Условия использования</a>
+      <a href="#">Обработка данных</a>
+      <a href="#">Статус</a>
+    </div>
+  </div>
+</footer>
+
+<div class="cookie-banner" id="cookieBanner">
+  <div>Мы используем cookie для аналитики. <a href="#">Подробнее</a></div>
+  <div class="cookie-actions">
+    <button class="cookie-btn" id="cookieDecline">Отклонить</button>
+    <button class="cookie-btn accept" id="cookieAccept">Принять</button>
+  </div>
+</div>
+
+<button class="back-to-top" id="backToTop" aria-label="Наверх">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<div class="modal-overlay" id="featureModal">
+  <div class="modal-window" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-header">
+      <div class="modal-header-title" id="modalTitle">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        <span id="modalTitleText">Демонстрация</span>
+      </div>
+      <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Закрыть">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
