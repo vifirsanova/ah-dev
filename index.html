@@ -21,7 +21,7 @@
 
 <header>
   <div class="nav">
-    <a href="#" class="logo">АРКХАБ</a>
+    <a href="#main-content" class="logo">АРКХАБ</a>
     <div class="nav-links">
       <a href="#features">Продукт</a>
       <a href="#pricing">Стоимость</a>
@@ -313,12 +313,15 @@
         </div>
       </div>
 
+      <!-- Отключено: Technical Report ещё не опубликован (нет реального URL).
+           Вернуть блок целиком, когда появится ссылка на отчёт.
       <div style="margin-top: 16px; font-size: 11px; color: var(--muted);">
         <p style="margin-bottom: 8px;">Технические детали архитектуры и протоколы описаны в Technical Report.</p>
         <a href="https://github.com/your-org/arkhub-technical-report" target="_blank" rel="noopener noreferrer" class="btn-main" style="display: block; width: 100%; padding: 14px 0; font-size: 12px; text-align: center; text-decoration: none;">
           Открыть Technical Report (GitHub)
         </a>
       </div>
+      -->
     </div>
   </div>
 </section>
@@ -428,7 +431,7 @@
         Каким стандартам и требованиям соответствует продукт?
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
       </button>
-      <div class="faq-answer">В основе — открытые криптографические алгоритмы: AES-256-GCM для шифрования сообщений и файлов, ECDH для обмена ключами, Ed25519 для подписей. Для подписи документов используется схема «k из n» (пороговая подпись). Обработка персональных данных ведётся в соответствии с 152-ФЗ, для Enterprise доступно развёртывание on-premise под требования вашей службы безопасности и внутренние регламенты. Подробное описание протоколов — в Technical Report.</div>
+      <div class="faq-answer">В основе — открытые криптографические алгоритмы: AES-256-GCM для шифрования сообщений и файлов, ECDH для обмена ключами, Ed25519 для подписей. Для подписи документов используется схема «k из n» (пороговая подпись). Обработка персональных данных ведётся в соответствии с 152-ФЗ, для Enterprise доступно развёртывание on-premise под требования вашей службы безопасности и внутренние регламенты. <!-- <a href="#" class="faq-inline-link">Technical Report</a> — отчёт пока не опубликован; вернуть ссылку, когда появится URL. --></div>
     </div>
     <div class="faq-item">
       <button class="faq-question">
@@ -448,8 +451,10 @@
 </section>
 
 <section class="page-section" id="contact">
+  <!-- Заголовок отключён вместе с формой; вернуть вместе с ней.
   <div class="section-label">Связаться</div>
   <h2 class="section-title">Запросите демонстрацию</h2>
+  -->
   <div class="contact-grid contact-grid--single" style="margin-top: 48px;">
 
     <!-- ==================================================================
@@ -496,8 +501,10 @@
 
     <div class="contact-info">
       <h3>Свяжитесь с нами</h3>
-      <div class="contact-detail"><strong>Почта:</strong> <a href="mailto:vifirsanova@gmail.com">vifirsanova@gmail.com</a></div>
-      <div class="contact-detail"><strong>Контактное лицо:</strong> Виктория</div>
+      <div class="contact-details">
+        <div class="contact-detail"><strong>Почта:</strong> <a href="mailto:vifirsanova@gmail.com">vifirsanova@gmail.com</a></div>
+        <div class="contact-detail"><strong>Контактное лицо:</strong> Виктория</div>
+      </div>
     </div>
   </div>
 </section>
@@ -506,22 +513,26 @@
   <div class="footer-grid">
     <div><div class="footer-brand">АРКХАБ</div></div>
     <div class="footer-col"><h4>Продукт</h4><ul><li><a href="#features">Как это работает</a></li><li><a href="#how">Процесс внедрения</a></li><li><a href="#pricing">Стоимость</a></li></ul></div>
-    <div class="footer-col"><h4>Компания</h4><ul><li><a href="#contact">Контакты</a></li><li><a href="#">Команда</a></li><li><a href="#">Блог</a></li></ul></div>
+    <div class="footer-col"><h4>Компания</h4><ul><li><a href="#contact">Контакты</a></li><!-- <li><a href="#">Команда</a></li><li><a href="#">Блог</a></li> — разделов пока нет --></ul></div>
+    <!-- Колонка «Ресурсы» отключена: страниц пока нет.
     <div class="footer-col"><h4>Ресурсы</h4><ul><li><a href="#">Technical Report</a></li><li><a href="#">Статус сервиса</a></li><li><a href="#">Документация API</a></li><li><a href="#">База знаний</a></li></ul></div>
+    -->
   </div>
   <div class="footer-bottom">
     <p>© 2026 АркХаб. Все права защищены.</p>
+    <!-- Правовые страницы отключены: документов и отдельных страниц пока нет.
     <div class="footer-legal">
       <a href="#">Политика конфиденциальности</a>
       <a href="#">Условия использования</a>
       <a href="#">Обработка данных</a>
       <a href="#">Статус</a>
     </div>
+    -->
   </div>
 </footer>
 
 <div class="cookie-banner" id="cookieBanner">
-  <div>Мы используем cookie для аналитики. <a href="#">Подробнее</a></div>
+  <div>Мы используем cookie для аналитики.<!-- <a href="#">Подробнее</a> — страницы с политикой пока нет --></div>
   <div class="cookie-actions">
     <button class="cookie-btn" id="cookieDecline">Отклонить</button>
     <button class="cookie-btn accept" id="cookieAccept">Принять</button>

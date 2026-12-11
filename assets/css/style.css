@@ -749,7 +749,10 @@
 
   .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; width: 100%; box-sizing: border-box; }
   /* Форма отключена — карточка контактов в одну колонку, по левому краю */
-  .contact-grid.contact-grid--single { grid-template-columns: minmax(0, 560px); justify-content: start; }
+  .contact-grid.contact-grid--single { grid-template-columns: 1fr; }
+  /* Реквизиты в карточке раскладываются по ширине, чтобы карточка не «висела» узкой полоской */
+  .contact-details { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+  .contact-details .contact-detail { margin-bottom: 0; }
   .contact-form { display: flex; flex-direction: column; gap: 16px; width: 100%; box-sizing: border-box; }
   .form-group { display: flex; flex-direction: column; gap: 6px; }
   .form-group label { font-family: var(--font-mono); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
