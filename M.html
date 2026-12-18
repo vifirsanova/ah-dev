@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>m1sa — мессенджер, который соединит вас напрямую</title>
+<meta name="description" content="m1sa — мессенджер, который соединит вас напрямую. Без почты и телефона. Передача сообщений между устройствами.">
+<meta name="theme-color" content="#e3e3e3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Zen+Dots&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bodyFont:'Inter',sans-serif; --titleFont:'Poppins',sans-serif;
+  --monoFont:'JetBrains Mono',monospace; --accentFont:'Zen Dots',sans-serif;
+  --bg1:#e3e3e3; --ink:#333; --muted:#666;
+  --red:#c73854; --green:#59804d; --greenLight:#A6BF80;
+  --accent1:var(--red); --accent2:var(--greenLight);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg1);color:var(--ink);font:15px/24px var(--bodyFont)}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+
+header{padding:22px 0;display:flex;align-items:center;justify-content:space-between}
+.logo{font:400 24px var(--accentFont);text-transform:uppercase;color:var(--accent1);letter-spacing:-1px}
+.nav{display:flex;gap:20px;font:600 11px var(--monoFont);text-transform:uppercase;letter-spacing:1.5px;color:var(--muted)}
+.nav a:hover{color:var(--accent1)}
+
+.hero{padding:64px 0 48px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+h1{font:600 46px/1.12 var(--titleFont);letter-spacing:-1px;max-width:560px}
+.sub{color:var(--muted);margin:18px 0 28px;max-width:500px;font-size:16px;line-height:1.6}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 24px;border-radius:999px;font:600 14px var(--bodyFont);cursor:pointer;border:1px solid var(--accent1)}
+.btn-primary{background:var(--accent1);color:#fff}
+.btn-primary:hover{background:var(--accent2);color:var(--ink);border-color:var(--accent2)}
+.btn-ghost{background:transparent;color:var(--ink)}
+.btn-ghost:hover{background:rgba(255,255,255,.5)}
+
+.hero-card{background:rgba(255,255,255,.45);border:1px solid rgba(51,51,51,.08);border-radius:24px;padding:20px}
+.hero-card .hdr{font:600 10px var(--monoFont);text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);margin-bottom:12px}
+.bubble{max-width:85%;padding:10px 14px;border-radius:18px;font-size:13px;line-height:1.45;margin-bottom:8px;transition:opacity .35s ease, transform .35s ease}
+.bubble.them{background:rgba(255,255,255,.65)}
+.bubble.me{margin-left:auto;background:var(--accent2);color:var(--ink)}
+.bubble .t{font:500 10px var(--monoFont);opacity:.6;margin-top:4px}
+.bubble.gone{opacity:0;transform:translateY(6px)}
+.masked{font-family:var(--monoFont);letter-spacing:1px}
+
+section{padding:72px 0}
+.section-title{font:600 42px/1.15 var(--titleFont);letter-spacing:-1px;margin:0 0 36px}
+
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:rgba(255,255,255,.45);border:1px solid rgba(51,51,51,.08);border-radius:20px;padding:22px}
+.card h3{font:600 17px var(--titleFont);margin-bottom:8px}
+.card p{font-size:14px;color:var(--muted);line-height:1.55}
+
+.platforms{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.plat{background:rgba(255,255,255,.45);border:1px solid rgba(51,51,51,.08);border-radius:16px;padding:18px;text-align:center;cursor:pointer}
+.plat:hover{border-color:var(--accent1)}
+.plat strong{display:block;font:600 15px var(--bodyFont)}
+.plat span{font:500 10px var(--monoFont);color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+
+footer{padding:32px 0;border-top:1px solid rgba(51,51,51,.08);font:500 11px var(--monoFont);color:var(--muted);text-transform:uppercase;letter-spacing:1px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr}
+  .cards{grid-template-columns:1fr}
+  .platforms{grid-template-columns:1fr 1fr}
+  .nav{display:none}
+  .section-title{font-size:32px}
+}
+@media(max-width:560px){
+  h1{font-size:34px}
+  .platforms{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="logo">m1sa</span>
+    <nav class="nav">
+      <a href="#features">Возможности</a>
+      <a href="#download">Скачать</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div>
+      <h1>Мессенджер, который соединит вас напрямую</h1>
+      <p class="sub">Без почты и телефона. Передача сообщений идёт между устройствами.</p>
+      <div class="btns">
+        <a class="btn btn-primary" href="#download">Скачать</a>
+        <a class="btn btn-ghost" href="#features">Возможности</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="hdr"><span>m1sa</span><span>напрямую</span></div>
+      <div class="bubble them">Скинь пароль от вайфая<div class="t">собеседник</div></div>
+      <div class="bubble me" id="hero-ttl">лови <span class="masked">&lt;пароль скрыт&gt;</span><div class="t" id="hero-timer">осталось 15 с</div></div>
+    </div>
+  </section>
+</div>
+
+<section id="features">
+  <div class="wrap">
+    <h2 class="section-title">Возможности</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>Пропадающие сообщения</h3>
+        <p>Срок жизни задаётся при отправке. Когда время выходит, сообщение исчезает у обоих — и у вас, и у собеседника.</p>
+      </div>
+      <div class="card">
+        <h3>Только взаимные</h3>
+        <p>В круг попадают лишь те, кто добавил вас в ответ. Здесь нет лент, рекомендаций и случайных людей.</p>
+      </div>
+      <div class="card">
+        <h3>My Void</h3>
+        <p>Приватная лента для своих: текст, картинки, видео, музыка и ссылки. Без лайков, комментариев и бесконечной прокрутки.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="download">
+  <div class="wrap">
+    <h2 class="section-title">Скачать</h2>
+    <div class="platforms">
+      <div class="plat"><strong>Windows</strong><span>.exe</span></div>
+      <div class="plat"><strong>Android</strong><span>APK</span></div>
+      <div class="plat"><strong>Linux</strong><span>PKGBUILD · deb</span></div>
+      <div class="plat"><strong>macOS</strong><span>DMG</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <footer>
+    <span>© 2026 m1sa</span>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var b = document.getElementById('hero-ttl');
+  var t = document.getElementById('hero-timer');
+  if(!b || !t) return;
+  var left = 15;
+  function tick(){
+    b.classList.remove('gone');
+    left = 15;
+    t.textContent = 'осталось ' + left + ' с';
+    var iv = setInterval(function(){
+      left--;
+      if(left <= 0){
+        clearInterval(iv);
+        b.classList.add('gone');
+        setTimeout(tick, 1200);
+      } else {
+        t.textContent = 'осталось ' + left + ' с';
+      }
+    }, 1000);
+  }
+  setTimeout(tick, 800);
+})();
+</script>
+</body>
+</html>
